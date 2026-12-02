@@ -1,0 +1,211 @@
+Long native prefixes for the prescribed Stage I seed
+==================================================
+
+Result. On every sufficiently large input in the growing-m schedule, at least
+n/5 choices of input generator give a native initial segment whose selected
+rows have last-block net count two and rank at least n/64, where n=|F_m|.
+Both the rational and modular ranks meet this bound. Its modular row space
+has eta <= 2/product_i |F_i| < 1/(6r). Whether this persists for the complete
+returned basis on any infinite family remains open.
+
+Use the source-first, block-adjacent, two-copies-per-block native address
+order of the earlier audit. Normalize each block by subtracting its least
+native label, so 0 denotes the reference and its reduced coordinate is zero.
+The source throughout the initial segment is the all-reference tuple.
+Write G for the prime-order group, B for the normalized last block,
+n=|B|, M=product_i |F_i|, and D for the one-copy sumset. A native initial
+segment means all keys up to a cutoff in this unchanged order. An arbitrary
+cutoff can be a union of binary-prefix intervals. The fixed-slot cylinders
+below are themselves literal prefixes.
+
+1. Sizes along the actual seed path
+-----------------------------------
+
+Let q=(r-1)T/p and mu=q^m. At the boundary after the first j blocks of the
+prescribed seed, E[M | prefix]/mu = z_j = product_{i<=j}|F_i|/q^j, by
+independence and the uniform fresh block's mean q. Every chosen bit has
+conditional expected potential <= C=373/336. The collision bound rC_S >=
+M_S^2 holds for every completed seed S. Jensen's inequality now gives
+
+    65 z_j^2 -128 z_j +64 <= C.
+
+Thus alpha <= z_j <= beta, where alpha,beta=(64 -/+ sqrt(65C-64))/65,
+approximately 0.94067 and 1.02856. This includes j=0. Every consecutive
+interval of s blocks has product between q^s/K and K q^s for K=beta/alpha.
+In particular n is comparable to q with absolute constants. On the prescribed
+growing schedule q=(16r)^(1/m)+O(1) by the two ceilings and Hasse's bound.
+Since m/q tends to zero, q^m=(16+o(1))r and 12r<M<18r eventually.
+Stage I also gives |D|>7r/8. These conclusions use the original seed.
+
+2. The size of a fixed longer prefix
+------------------------------------
+
+Leave t=m+1 trailing target slots free and fix earlier slots to the references.
+Let d=floor(t/2) be the number of completely free pairs. The distinct outer
+incidences can be counted with unordered pairs, even though the selector uses
+ordered keys, because swapping the two labels preserves both sum and row.
+If the last reference occurs, the number of possible target totals is at most
+
+    (1+o(1)) K^2 q^m / 2^(d-1).
+
+Indeed, the two copies of the trailing blocks form two consecutive intervals
+of blocks after removing one occurrence in the last block. An unordered pair
+in a block of size n_i gives n_i^2(1+1/n_i)/2 possibilities. The product of
+the correction factors is 1+o(1) since n_i >= q/K. Consequently only
+O(2^(-m/2)) of all shifts can have a last-reference row in this cylinder.
+It may be empty at a particular shift. Allowing the next earlier slot its
+first L occupied labels gives a union of L translates of the same set.
+For L=floor(2^d/128) their union has size <r/2 for all sufficiently large m.
+There are enough labels since q/2^d -> infinity.
+
+The analogous count of distinct unrestricted row candidates in the single
+cylinder is <= (1+o(1)) K^2 q^(m+1)/2^d. Summed over shifts this counts each
+candidate once. Consequently, in L slices, the fraction of generators for
+which the row count can reach a fixed positive multiple of mq is at most
+O(L/(m 2^d)). The purity count alone cannot prove coordinate-space saturation.
+
+3. A long prefix of growing rank on the real schedule
+-----------------------------------------------------
+
+Enumerate all the outer target keys, i.e. all slots before the last pair,
+in native order, with sum c for each key. Write H for the union of c+B over
+the outer keys processed so far and V=G minus H. These are exactly the
+shifts with a last-reference row, and without one, respectively, in that
+initial segment. One more outer key adds at most n points to H. The first key
+includes shift zero in H.
+
+For P in V the number of distinct visible last labels is exactly
+
+    h(P)=|(P-B) intersect H|.
+
+Indeed P-b in c+B is equivalent to a valid last pair containing b.
+Every visible label is nonreference. Their count gives a rank lower bound
+h(P)/2. The rational greedy basis of the prefix must cover every visible
+coordinate, and each raw row covers at most two last coordinates. Its union
+of supports survives reduction modulo odd r because each occupied last
+coefficient is one or two. A modular basis of these selected rows must still
+cover those coordinates. This proves the same modular rank lower bound.
+These are genuine rows in the basis ultimately returned. For any rational
+null vector used by choose_real, the first row not perpendicular to it is
+outside the span of every earlier key. It belongs to the unique
+lexicographically first basis, regardless of the order of calls to choose_real.
+
+First suppose the complete all-reference-source cylinder leaves at least n/2
+shifts in V. For each such P, at least 2|D|-r > 3r/4 short totals x have
+P-x in D. Every one can be realized as the first half of a valid double
+tuple. If v last labels are visible, those halves have at most v M/n
+possible label assignments. Thus v > (3r/4)n/M > n/24. The selected prefix
+has rank >n/48 at every one of those nonzero shifts.
+
+Otherwise take the first completed outer key for which |V| <= 3n/2.
+Then n/2 < v=|V| <= 3n/2. This cutoff is beyond the L slices in section 2,
+since their union of bad shifts has size <r/2 and n=o(r).
+Put S={x in V : h(x)< n/16}. For every x in S the translate x-V contains
+more than 15n/16 elements of B. Hence (x-V) and (y-V) overlap on at least
+7n/8 points for x,y in S. Every difference in S-S therefore has at least
+7n/8 ordered representations in V-V. By Cauchy-Davenport, |S-S| >= 2|S|-1
+when S is nonempty, since 3n<r eventually. Summing representation counts,
+
+    v^2 >= (2|S|-1) 7n/8.
+
+Thus |V minus S| >= v - 4v^2/(7n) - 1/2 >= 3n/14 - 1/2 >= n/5 eventually.
+The middle inequality follows by minimizing the concave quadratic on
+[n/2,3n/2]. The conclusion also holds for empty S. At each of these shifts
+the rank lower bound is at least n/32.
+
+In both cases there are at least n/5 nonzero generators with rank >=n/64
+before any row of a different last-block count occurs. For their prefix
+row space, assign score 2a to a normalized label in any earlier block and
+score 2b-P to a nonzero last label, with score zero at its reference.
+Every row annihilates this score. All earlier scores are injective, and
+at most two last labels have the same score. Equal quotient classes imply
+equal scores, proving eta <=2/M. An explicit infinite class of underlying
+curve orders is available by taking trace-one curves over growing prime
+fields, for which r=p. Stage I depends on the curve and is independent of
+the nonidentity generator. The result concerns a subset of the final basis.
+Adding later rows can merge its quotient classes.
+
+4. A whole-basis test with 2m-1 free target slots
+------------------------------------------------
+
+Write A=F_1 in normalized coordinates, and S=sum_{i=2}^m (F_i+F_i),
+also normalized. Fix just the first target slot to the first reference.
+Suppose P is absent from S. Every valid row of this cylinder then has one
+nonreference label in the first block. Partition rows by their second
+first-block label a. Its slice exists exactly when P-a belongs to S.
+Let H_tail be the rational span of within-slice differences of reduced
+tail incidence vectors, pooled across slices. The exact rational rank is
+
+    number of nonempty slices + dim H_tail.
+
+Subtract one representative in each slice. The differences span H_tail
+and the representatives project to distinct first-block unit coordinates.
+This proves the formula. Consequently the cylinder itself finishes the
+entire basis with first-block count one if and only if both conditions hold:
+every nonzero a has P-a in S, and dim H_tail = sum_{i>1}(|F_i|-1).
+An isolated hole refers to the first of these conditions together with
+P outside S. A modular rank over 2 reaching the tail dimension is a
+sufficient exact certificate of the rational condition. Scores equal to
+a-P on nonzero first labels and the normalized labels themselves elsewhere
+give eta <=2/M. The first reference has score zero.
+
+first_block_prefix.py verifies this with the original two-block seed files.
+There were respectively 84 and 100 isolated holes. For the first isolated
+hole tested on each curve the tail contrast ranks were 8189 and 8949.
+Actual input generators and complete results are in first_block_results.json.
+Both have eta=1/M. The other isolated holes were not rank-certified.
+
+5. Checks on attempts to promote the prefix to the whole basis
+-------------------------------------------------------------
+
+The size and chi-square bounds alone do not give isolated holes. For a
+growing prime r and its growing arity let Q=ceil((16r)^(1/m)) and w=Q^(m-1).
+Use the most significant base-Q digit with weight w as A and all lesser
+digits as the remaining blocks, with Q labels per digit in increasing digit
+order. These are abstract group blocks, not claimed affine-mask outputs.
+The Q^m short tuples enumerate 0,...,Q^m-1 before reduction modulo r.
+Their short law tends to uniform in chi-square since Q^m/r=16+o(1).
+The doubled tail is the interval [0,2w-2]. The first-block labels w and 4w
+are separated by 3w in the circular metric for large r. No translate of the
+tail contains both. Thus no generator can satisfy the isolated-hole
+criterion. In fact the full selector cannot have constant nonzero count in
+this first block: some nonzero a has P-a in the doubled tail since the
+intervals a+[0,2w-2] for positive digits cover at least one whole period.
+Some other nonzero a' has P-a' outside it. A first occurrence of a supplies
+a row of first-block count one (the case when P itself belongs to the tail
+already gives a first row of count zero). A first occurrence of a' before
+the source changes must have two nonreference first-block labels, and such a
+row exists because A+S contains the entire group. A row at the earliest
+occurrence of a new coordinate is necessarily selected.
+
+There is also a finite control on the exact seed bit rule at supplied arity.
+scaled_prefix_control.py uses the public curve y^2=x^3+3 over F_31 of order
+43. It overrides m and removes the 4096m floor, selecting the width from
+ceil((16r)^(1/m)). For each bit the program averages the original collision
+potential exactly using rational moments of the independent hashes. The
+native left-first selector and the input generator convention are unchanged.
+At m=3,4,5,6 the doubled tail S is the entire group. Across all 42 nonzero
+generators at each arity, no full basis has a constant nonzero count in any
+block. Most exclusions use mandatory rows alone. With all earlier slots
+at reference, the first admissible completion of a new label in the second
+slot of its block is the first occurrence of its coordinate and is selected.
+The two surviving tests are settled by scanning genuine rational pivots in
+native order. Their contradicting pivots occur by ranks 8 and 3,
+respectively. The first two controls also satisfy the terminal 373/336
+potential bound. These are tests of the proposed implication at supplied
+parameters. The genuine schedule first permits m=3 at field bit length
+65,535. No full-basis growing-m counterexample or inverse-order bound for
+the complete genuine outputs follows from the controls.
+
+Named results used
+------------------
+
+Liu, Zhang and Ren, Stage I, equations (3.1), (3.2), (3.5) and Lemma 3.2
+https://eprint.iacr.org/2026/3020
+
+Alon, Nathanson and Ruzsa, The polynomial method and restricted sums of
+congruence classes, Theorem 1.1 (Cauchy-Davenport)
+https://www.cs.tau.ac.il/~nogaa/PDFS/anrf3.pdf
+
+Waterhouse, Abelian varieties over finite fields, Theorem 4.1
+https://www.numdam.org/articles/10.24033/asens.1183/

@@ -1,0 +1,206 @@
+The native-prefix obstruction above the Stage I floor
+====================================================
+
+Each case directory contains the curve and generator, all eight selected words,
+every bit decision, the blocks in native order, the checked ranks, and the
+resulting bounds on eta. Scalar indices in this note are taken with respect
+to the public enumeration point G in the case file. The input generator P is
+chosen after the seed. Stage I on the whole prime-order curve is independent
+of P, and every nonidentity point is an admissible P.
+
+Exact examples
+--------------
+
+Both curves have equation y^2=x^3+c. The generator is P=-a_0-b_0 in both,
+with the reference points read from their own prescribed seed.
+
+    p        c   r        q_*    block sizes   P coordinates        eta
+    4190677   2   4194403  8193   8063,8190     2294087,2778235     1/66035970
+    4997533  11   5000011  8945   8799,8950     2882550,4139626     1/78751050
+
+In each case A+B is exactly the group minus zero. The contrast ranks are
+8188 and 8948, respectively. The initial prefixes contain 63828 and 69895
+distinct native keys after dropping last-pair reversals. Two and four later
+unit pivots, respectively, complete the rational bases. None of those
+later pivots uses the final reference. Every quotient class is a singleton.
+
+Row selection
+-------------
+
+Use the doubled tuple (a_i,a_j,b_x,b_y), ordered by the four unsigned native
+addresses. Keys put the source tuple before the target tuple. The native
+address is the hash value plus T times the parity. The references a_0 and b_0
+are the least occupied addresses in their respective blocks. The first source
+X has four references. All its reduced incidence coordinates are zero.
+
+For any null vector used by choose_real, its first nonorthogonal row is
+outside the rational span of every preceding row, since the vector kills all
+those rows. It is therefore in the lexicographically first rational basis.
+Every call adds an independent row, and at full rank the two bases agree as
+sets. This argument permits reasoning about prefix spans while preserving the
+original selector, including its choice of null vector at each call.
+
+For the first target address fixed to a_0, group targets by the second address
+a_j, in its native order. Put z=P+a_0+b_0. The allowed last pairs obey
+
+    b_x+b_y = z+b_0-a_j   in the group.
+
+Let J be the least j such that z belongs to a_j+B, or |A| if there is no
+such j. No pair in the first J groups involves b_0. Reversing a pair gives
+the same reduced row, so its first occurrence is the one with x <= y.
+
+Checks proving the rational prefix span
+---------------------------------------
+
+For each j<J, subtract the incidence vector of its first admissible last
+pair from the incidence vector of each of its other pairs. These contrasts
+have integer coefficient sum zero and use only the |B|-1 nonreference last
+coordinates. Rank |B|-2 modulo 2 implies the same lower bound over Q by an
+odd minor. The coefficient-sum constraint gives the matching upper bound.
+The contrasts therefore span the whole rational sum-zero hyperplane there.
+
+A pair at j=0 supplies a pure last-block row of coefficient sum two over Q.
+Together they span the entire last-block coordinate space. For each other
+visible a_j, a pair provides its unit coordinate modulo that space. The raw
+prefix consequently spans exactly its visible coordinate space over Q.
+The verifier also checks that a_1 is already visible.
+
+Modular annihilator and completion
+----------------------------------
+
+Initialize scores in F_r, using group indices, by
+
+    u_B(b_0)=0,  u_B(b)=2(b-b_0)-P for b different from b_0,
+    u_A(a_j)=2(a_j-a_0) for every visible a_j.
+
+The target pair equation shows that every raw prefix row kills u modulo r.
+Rank over Q and annihilation modulo r are separate statements. No division by
+a prefix determinant is used to pass from one field to the other.
+
+After this prefix, with the first target address still a_0, an unseen label
+a_j with an available pair contributes precisely its first row as a rational
+pivot. Every subsequent row for that label is in the rational span. Assign
+u_A(a_j) so that the first row kills u. Repeat with the first target address
+a_1 for any remaining labels. Since a_1 is visible, these are again unit
+pivots. The checker verifies that all coordinates have then entered the span.
+Full dimension is attained before the first source tuple changes.
+
+If a pivot contains s copies of b_0, its assigned score equals
+2(a_j-a_0)-sP, for s in {0,1,2}, for either first target address. This gives
+at most three occurrences of any first-block score. The nonreference
+last-block scores are injective because r is odd, so any last score occurs
+at most twice. Equal quotient classes have equal scalar scores for any
+annihilator of the selected rows. Thus eta <= 6/(|A| |B|) whenever these
+checks pass. The case files count the two actual scalar modes. When both
+equal one, eta equals its absolute lower bound 1/(|A| |B|), regardless of
+the dimension of the rest of the modular kernel.
+
+This finite criterion gives an explicit rate in r. Stage I has mu >= 16r
+and potential < 64/57, hence |A| |B| > (1-1/sqrt(57)) mu > 12r. Every
+two-block input passing the checks therefore has eta < 1/(2r).
+
+Prescribed seed
+---------------
+
+For two blocks U,V, let H(d) be the expected number of ordered pairs in V
+whose difference is d. Write S2=sum_d H(d), D0=H(0), and mu=((r-1)T/p)^2.
+Up to an additive constant and a common positive factor, the conditional
+objective to minimize on U is
+
+    E[ sum_{x,y in U} (r H(x-y)+64 S2) -128 mu D0 |U| ].
+
+This follows by expanding the collision count and the squared product mass.
+For fresh V, D0=(r-1)T/p. For d nonzero there are r-2 admissible ordered
+point pairs. If s(d) of them have matching parity, then
+
+    H(d) = (r-2)(T/p)^2 + s(d) T(T-p)/(p^2(p-1)).
+
+Within a parity class two distinct affine hash values are a uniformly random
+ordered pair without replacement. The two parities use independent hashes.
+For fixed V, H is the ordinary integer autocorrelation. These two cases
+suffice for the eight-word replay.
+
+A uniform offset makes each point's inclusion probability T/p for every
+nonzero slope. Cross-parity terms therefore do not affect slope comparisons.
+The two parities have the same x set, and negation preserves H, so their
+slope decisions coincide within a block. For a fixed slope the number of
+offsets retaining a given same-parity pair is the circular triangular-window
+overlap. The code sums these counts by an exact modular transform with two
+residues. For the offset word it updates exact pair sums by adding and
+removing the endpoints of the window. Legal completions are weighted by
+their counts. A tie goes left. The finalizer separately enumerates all
+|A| |B| sums, and recomputes the last three conditional comparisons from
+the original objective on the eight possible completed seeds.
+
+Growing arity
+-------------
+
+Both examples satisfy a stronger condition with an arity-independent
+consequence. Suppose every selected row has the same nonzero net count k of
+nonreference labels in one designated block, counting target occurrences
+minus source occurrences. In each ordinary block assign score k(a-a_0).
+In the designated block subtract an additional P at every nonreference
+label. Every score difference on a selected row is kP-kP=0. If k is
+nonzero modulo r the ordinary block scores are injective, and the designated
+block has at most two labels per score. Writing W_mass for the product of
+all block sizes gives eta <= 2/W_mass < 1/(6r) by the same potential bound
+as above. The two verified inputs have k=2 and the designated block also
+has injective scores. The criterion applies even if the sources vary.
+Proving constant nonzero net count on infinitely many exact outputs would
+give an inverse-order rate at the prescribed growing arity.
+
+The following sufficient condition makes the outstanding issue explicit.
+Fix a final block and a native prefix with source equal to all references.
+Suppose neither of its two final target slots ever contains the final
+reference. Assign the formula for u_B above to the final block, and twice
+the true displacement from the reference to every other label present in
+that prefix. The group equation shows that every prefix row kills this
+assignment, for any m. Suppose that every subsequently selected row has a
+nonfinal coordinate not present in any earlier prefix or selected row, with
+coefficient nonzero modulo r. Its value can always be set to kill that row,
+assigning any other new coordinates first. The assignments extend to an
+annihilator of the full selected basis. It follows that eta <= 2/|F_m|.
+
+Along the prescribed arity schedule, every block size tends to infinity.
+Indeed, the potential bounds |product_i |F_i| - mu| <= sqrt(373/(336*64)) mu,
+with mu=((r-1)T/p)^m >= q_*^m. Each individual |F_i| <= 2T <= 5q_* for
+large r by Hasse's bound. Hence each size is at least
+(1-sqrt(373/(336*64))) q_*/5^(m-1), which diverges since log r / m grows
+faster than m. Verifying the prefix and pivot conditions on an unbounded
+sequence would therefore give eta -> 0. The finite calculations establish
+those conditions on their own inputs. Their repetition at unbounded order
+and growing arity remains unproved.
+
+There is a quantitative obstacle to transplanting precisely the same
+three-free-slot prefix to growing m. Freeze every earlier target slot, let
+one slot vary in A and two slots in B, and average over all nonzero input
+generators. Each unordered last pair and first label determines a unique
+shift, which may be zero. The average number of raw rows after dropping
+pair reversals is at most |A| |B| (|B|+1)/(2(r-1)). A prefix spanning all
+|B|-1 last coordinates needs at least |B|-1 such rows. The fraction of
+generators for which this can happen is therefore at most
+|A| |B| (|B|+1)/(2(r-1)(|B|-1)), of order q_*^2/r for the actual sparse
+blocks. This tends to zero once m grows. Exceptional generators and prefixes
+with additional free slots are still possible.
+
+Reproduction
+------------
+
+From this directory, the following runs the independent integer rank checks
+on the saved masks. It needs only standard Python.
+
+    python -B verify_prefix.py case_4194403 case_5000011
+
+To regenerate a case from its curve, use a Visual Studio x64 Native Tools
+prompt with Python, NumPy, and an NVIDIA OpenCL device. Supply a new scratch
+directory. The script rebuilds the two C++ programs and writes the verified
+result into the case directory next to the scripts.
+
+    python -B run_replay.py 4194403 scratch-first
+    python -B run_replay.py 5000011 scratch-second
+
+An independent small arithmetic control enumerates the full objective on
+all 3,111,696 valid seeds and checks every bit selected by the same replay.
+Its width T=3 is a test parameter for the moment calculation.
+
+    python -B run_replay.py 13 scratch-small

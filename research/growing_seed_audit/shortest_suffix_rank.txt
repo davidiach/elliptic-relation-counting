@@ -1,0 +1,283 @@
+Rank at a predecessor hole
+==========================
+
+The infinite-family question for the prescribed conditional-expectation seed
+remains open. There are exact completed-basis bounds at all 2,980 holes on
+the two saved prescribed inputs. At growing arity there is a restriction on
+the pair sums of every actual mask. There are also abstract blocks on the
+same size schedule with a full-rank predecessor hole. The restriction on the
+actual masks rules out transplanting those blocks.
+
+Throughout, subtract each block's first native label and use the reduced
+coordinates, with reference 0. Write C_t for the support of the last t target
+slots with the source and all earlier targets at reference. The shortest
+covering suffix is the least t with C_t=G. Its critical fiber at a hole
+P outside C_{t-1} uses those t slots. Rank means rational rank unless a field
+is specified. The selector's selected rows in an initial segment span that
+segment and are its lexicographically first rational basis, as proved in
+completed_basis.txt. A scalar score annihilating the completed selected rows
+modulo r bounds eta by the product of its largest within-block score
+multiplicities divided by M, the product of the block sizes.
+
+1. Exact ranks and completed bases on the saved masks
+----------------------------------------------------
+
+For both prescribed inputs t=3. Set A=F_1, B=F_2. For each P outside B+B
+take the nonempty slices of unordered pairs x+y=P-a, with a in A minus {0}.
+Subtract one pair in each slice from all the others. The rank of the fiber
+is the number of nonempty slices plus the rank of these differences on B.
+The slice representatives project onto different unit coordinates of A.
+
+   r         holes   full core   max deficit   eta=1/M proved   all eta <=
+   4194403   1398       84            10            1389        2/66035970
+   5000011   1582      100             9            1574        2/78751050
+
+The per-hole lower bound for the contrast rank is exact elimination modulo
+2 with the reference coordinate deleted. For the upper bound join all labels
+in each four-term contrast into one component. Constant functions on each
+component annihilate the contrasts over Q. Anchoring the reference leaves
+the upper bound |B| minus the number of components. The lower and upper
+bounds agree at every hole. Ordinarily the contrast rank is |B|-1. In three
+cases one additional B label is completely absent from the core. Their
+(r,P,zero-based native ordinal) triples are (4194403,2828734,7528),
+(4194403,3226115,8121), and (5000011,2953019,3388). In every case the
+core spans exactly its visible nonreference coordinate space over Q.
+
+To finish, project the later rows onto the missing coordinates and retain
+the earliest independent projections over Q. All cases finish at the first
+source. Start the calibration at 1 on visible nonreferences of A and 0 on
+the visible B coordinates. Solve the remaining selected equations with
+right side 1. Every projected determinant has absolute value 1 except one
+of absolute value 2. Thus reduction of the solution is valid at each
+respective odd r. The scores a-P z_A(a), b-P z_B(b) annihilate the returned
+rows. At 2,963 holes both scores are injective. At the remaining 17, their
+mode product is two, giving the upper bounds in the table. A score
+collision does not establish that two quotient classes coincide.
+
+2. An odd covering suffix can tolerate any boundary deficit
+----------------------------------------------------------
+
+Let the critical suffix start in the second slot of block j, put A=F_j and
+S=C_{t-1}, and suppose the differences within the slices a+S at P span all
+coordinates strictly after j. Call a nonzero label visible if P-a is in S.
+The critical fiber then spans all tail coordinates and precisely the visible
+A coordinates. Allow the other slot of block j to vary as well. Form a
+graph on A, with loops permitted and edge xy if P-x-y is in S. Mark 0
+and all visible vertices. If each component meets a marked vertex or has
+an odd cycle, then independently of how many boundary labels were missing,
+
+    eta <= (2*3^(j)+1)^m / M = r^(-1+o(1))
+
+on the growing schedule. This criterion concerns the original selector.
+
+Indeed the homogeneous equations on the missing vertices are f(x)+f(y)=0,
+with all marked values fixed to zero. The stated graph condition is exactly
+when these equations have zero rational kernel. The doubled boundary
+cylinder therefore fills the rational core dimension. Give the visible
+A labels calibration 1, the reference 0 and the entire deeper tail 0.
+The extra actual pivots in this cylinder are a square independent system
+on the missing labels. Each is an edge equation z(x)+z(y)=1. The graph
+formed by these selected edges still has every component containing an
+unknown anchored or containing an odd cycle, by nonsingularity. The system
+has a unique rational solution for these right sides. Propagating from an
+anchor gives 0 or 1, and an unanchored odd cycle gives 1/2 throughout
+its component. Double the calibration, so the values are integral in
+{0,1,2} and every pivot has right side 2. Earlier blocks add the unit
+pivots of completed_basis.txt section 3. For each earlier nonreference
+assign 2 minus the tail calibration sum on its mandatory row. If L is the
+sum of blockwise maxima of absolute values, L starts at 2 and increases to
+at most 2+3L per step. Thus L <= 3^j-1. The scores 2a-P z_i(a) are injective
+at any fixed value of z_i, giving the bound above since m^2=o(log r).
+
+One easy sufficient graph test is |G minus S| <= |A|/2. Every vertex has
+at least |A|-|G minus S| neighbors. At most |G minus S|-1 vertices are
+unmarked, since P itself is a hole at reference 0. Every unmarked vertex
+therefore has a marked neighbor. Coverage A+S=G by itself does not force
+the graph condition. For G=Z/11, A={0,2,5,8}, B={0,1}, S=B+B and P=3,
+the two unmarked vertices 5 and 8 form a separate bipartite component.
+
+3. A restriction on critical rank for the actual affine masks
+------------------------------------------------------------
+
+Consider prime-order inputs of growing arity, with field characteristic
+p>3, order r, and affine-window width T. Eventually 15! T^40 < p, since
+T=(16r)^(1/m)(1+o(1)) and p/r tends to 1. For any two raw factor-base
+blocks and any nonidentity group sum V, the number of ordered pairs with
+that sum is O(T^(1/4) (log T)^11), uniformly in the chosen affine hashes.
+The same holds for a fixed nonidentity difference. The identity sum can
+pair a point with its negative and must be allowed as an exception.
+
+Proof. On y^2=x^3+ax+b write V=(v,w), with w nonzero since r is odd.
+For either sign of the second point, its abscissa z and the first abscissa x
+satisfy the addition quartic
+
+  (x-z)^2 v^2 - 2 ((x+z)(xz+a)+2b) v + (xz-a)^2 - 4b(x+z) = 0.
+
+It is geometrically irreducible. As a quadratic in z its leading
+coefficient is (x-v)^2, and its discriminant is
+16w^2(x^3+ax+b), a nonsquare in the algebraic-closure rational function
+field because the cubic is squarefree. Its z coefficient at x=v is
+-4w^2, so it has no factor depending only on x. Its total degree is four.
+Fix a pair of parities and make the invertible, separate affine changes
+of abscissa to the two window addresses. All resulting points lie in
+[0,T)^2 and still satisfy a geometrically irreducible quartic. Within
+the chosen parities an address pair gives at most one ordered point pair.
+
+Use the 15 monomials of total degree at most four. Every square 15-row
+evaluation minor vanishes modulo p and is at most 15! T^40 in absolute
+value, by the sum of the monomial degrees. Hence all vanish over Z, giving
+a nonzero primitive integer polynomial of degree at most four vanishing at
+all these points. If there are more than 16 points, Bezout forces its
+nonzero reduction to be a scalar multiple of the given quartic. Its degree
+is four and it is absolutely irreducible in characteristic zero. For the
+last assertion, homogenize and reduce any putative factorization over a
+number field at a prime above p, scaling the factors to primitive forms
+over the valuation ring. Their reductions keep their positive homogeneous
+degrees and would factor the irreducible reduced quartic. Pila's uniform
+integer point theorem in degree four gives the asserted bound. Sum over
+the four parity choices. The difference case uses the same abscissas.
+
+J. Pila, Density of integer points on plane algebraic curves, main theorem.
+https://people.maths.ox.ac.uk/pila/alcurves.pdf
+
+Write n=|F_i| for a fully free block in a critical fiber. Its one exceptional
+normalized sum is the negative of twice the raw reference. That sum provides
+at most ceil(n/2) distinct unordered pair vectors. Every other sum provides
+at most O(T^(1/4)(log T)^11). If the fiber has deficit h on its active
+coordinates, its projection to this block must have rank >= n-1-h. Thus
+the number of distinct ordinary pair sums from this block occurring in the
+fiber is at least
+
+    (n-1-h-ceil(n/2)) / (C T^(1/4) (log T)^11)
+
+when the numerator is positive. In particular h=o(q), with q=(r-1)T/p,
+requires Omega(q^(3/4)/(log q)^11) ordinary sums in each fully free
+block at the same hole. A separate consequence is that a block cannot
+contain a scalar arithmetic progression of length comparable to q. A
+progression of length L gives L-1 ordered pairs of a fixed nonzero
+difference, contradicting the bound for L comparable to q.
+
+4. Full rational rank on an infinite group-block family
+-------------------------------------------------------
+
+This is a control for what the Stage I mass and terminal collision estimates
+can imply. Use prime orders r tending to infinity and the prescribed growing
+arity schedule at bit length ceil(log_2 r). Set d=m-1,
+Q=ceil((16r)^(1/m)), w=Q^d and L=ceil(Q^(1/(2d))). Use the cyclic group
+of order r. The first block A contains the grid 0,w,...,(Q-1)w. Tail
+block i, numbered 0 <= i < d here, contains the Q digits 0,v,...,(Q-1)v
+with v=Q^i. Declare 0 the native reference everywhere. The rest of each
+block can have any native order. Before adding labels, the short sums
+enumerate the consecutive integers 0,...,Q^m-1 with multiplicity one
+before reduction. The doubled tail contains [0,2w-2]. Consequently one
+copy of A and the doubled tail already cover G.
+
+Choose 2d independent uniform group elements g_s indexed 0 <= s < 2d.
+For s=2i,2i+1 put into block i the L elements
+
+    e_{s,k} = g_s - w L^s k,       0 <= k < L.
+
+For each of these elements e, and for the digit step v, add the labels of
+a binary addition chain computing r e = 0 (respectively r v = 0) in that
+block. Start with multiplier 1 and read the remaining bits of r. Double
+the current multiplier and, for a one bit, add 1. Include the intermediate
+double as well. All multiplier values are between 1 and r, with 1 occurring
+only at the start. There are O(log r) labels and pair equalities per chain.
+The zero label is already present.
+
+Set P=w+sum_s g_s. With positive probability P is a predecessor hole.
+To see this, write every doubled-tail sum as a formal affine expression
+in the g_s. A tail block has at most K=O(L log r) extra labels besides
+the old digit progression. Its ordinary-ordinary pair sums have at most
+2Q-1 distinct expressions, and the other sums contribute at most QK+K^2.
+Since K=o(Q), there are at most (C Q L log r)^d possible formal sums
+in all. Any expression with a coefficient different from that of P modulo r
+agrees with P with probability 1/r. Their total union bound is at most
+
+    (C Q L log r)^d / r = O((C' log r)^d / sqrt(Q)) = o(1).
+
+Here L^d=(1+o(1))*sqrt(Q), Q^m/r tends to 16, and d log log r=o(log Q).
+If all coefficients agree, the 2d slots must each carry a different
+g_s, since every single label involves at most one of them. Its chain
+multiplier must be 1 modulo r, hence is 1. The expression therefore
+equals sum_s g_s - n w for 0 <= n < L^(2d). It cannot equal P, since
+0 < n+1 <= L^(2d) < r and w is invertible modulo r. Fix any successful
+choice. Every original nonzero grid label jw of A is visible at this hole:
+write j-1 in base L and use the 2d corresponding e_{s,k}.
+
+It remains to force rational rank. For each digit block add to A the
+labels P-u for the two totals u=(Q-1)v,(Q-2)v and for all totals u in
+the addition-chain equations. A chain step has a pair equality
+
+    x+x = (2x)+0,        or        x+e = (x+e)+0.
+
+Only the pair total is used in choosing a boundary label. Every such u
+belongs to the doubled tail, so P-u is nonzero and visible. These additions
+preserve the hole and coverage. They ensure every indicated pair contrast,
+with all other tail slots at reference, occurs within one boundary slice.
+Any rational function f on the block annihilating these contrasts and with
+f(0)=0 satisfies f(c e)=c f(e) along a chain. Its final equation gives
+r f(e)=0, hence f(e)=0, and all chain labels have value zero. For ordinary
+digits write f_k=f(kv). The two reflected pair sums give constants C,D with
+f_k+f_{Q-1-k}=C and f_k+f_{Q-2-k}=D on their respective ranges. Subtracting
+gives f_j-f_{j-1}=C-D for 1 <= j < Q. Since the chain killed f(v), all
+digits have value zero. The indicated within-slice contrasts thus span the
+entire rational tail space, separately in each block. All nonzero boundary
+labels are visible. The (2m-1)-slot critical fiber has full rational rank,
+C_{2m-2} misses P, and C_{2m-1}=G. The unmodified left-first selector
+finishes inside the fiber. The scores a-P on nonreference A labels and the
+labels themselves on the tail, with reference score zero, give eta <= 2/M.
+
+To check the terminal moment, each tail block adds O(L log r) labels and
+A adds O(d L log r). Hence M/Q^m tends to 1. Let f be the current one-copy
+count vector and g the convolution over the other blocks before enlarging
+one block. Positivity gives ||f||_2 >= sqrt(Q) ||g||_2 by keeping just
+the diagonal in the squared norm. Adding k labels changes the norm by at
+most k ||g||_2 by the triangle inequality. Over all enlargements the norm
+increases by a factor at most exp(O(d L log r / sqrt(Q)))=1+o(1).
+Initially each residue occurs floor(Q^m/r) or ceil(Q^m/r) times and
+Q^m/r = 16+o(1), so the initial normalized collision r||f||_2^2/Q^(2m)
+tends to 1. The enlarged blocks have r||f||_2^2/M^2=1+o(1) and M/(16r)
+tends to 1. Thus the terminal potential tends to 1, below the prescribed
+373/336 bound. Every consecutive block product is Q^s(1+o(1)), uniformly
+in its length s. These are endpoint and size properties. The construction
+does not produce the successive conditional seed decisions.
+
+5. Why the moment estimates do not settle the rank
+--------------------------------------------------
+
+Keep only the unmodified digits from section 4. Their shortest covering
+suffix still has 2m-1 slots. Its predecessor is precisely [0,2w-2],
+a proper interval for large r. At any predecessor hole a grid label jw
+can occur only when its ordinary integer value lies in some interval
+[P+k r-(2w-2), P+k r]. Each interval contains at most two multiples of
+w. Only O(1) translates meet [0,(Q-1)w], since Qw/r tends to 16.
+Thus at most O(1) of the Q boundary labels occur at any hole. Every core
+has deficit at least Q-O(1), exceeding any fixed multiple of log r.
+The within-slice differences also have a nonzero rational annihilator:
+give each tail digit its ordinary integer place value. All tail totals lie
+in one interval of length less than r, so two congruent totals in a
+fixed boundary slice agree as integers. Thus the full tail-contrast
+hypothesis in section 2 fails here as well. This controls rank, without
+making an assertion about the completed eta of the original digits.
+These blocks and the full-rank blocks of section 4 obey the same asymptotic
+short-moment bounds. Both contain a Q-term scalar progression in a block,
+which section 3 excludes for every sufficiently large actual affine seed.
+The unresolved step is to obtain sufficient joint rank at a single hole
+from the actual chosen masks, allowing for the many distinct ordinary pair
+sums that this requires.
+
+Reproduction
+------------
+
+Compile hole_rank_census.cpp with C++20 and OpenMP. From this directory
+run the executable on case_4194403/masks.txt and case_5000011/masks.txt,
+saving its standard output as hole_ranks.txt in each corresponding case
+directory. The five integer columns are the normalized generator shift,
+missing first labels, unordered raw row count, binary contrast rank and
+rational contrast-rank upper bound. The completion replay uses NumPy
+and python-flint.
+
+    python -B complete_hole_census.py case_4194403 case_5000011
+
+The resulting histograms are in hole_census_results.json.

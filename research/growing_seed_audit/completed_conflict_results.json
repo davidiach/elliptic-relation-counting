@@ -1,0 +1,113 @@
+[
+  {
+    "order": 4194403,
+    "generator_index": 2718,
+    "generator_xy": [
+      2211969,
+      4051275
+    ],
+    "first_covering_suffix_slots": 3,
+    "nonisolated_holes_with_mandatory_count_two": 1314,
+    "missing_label_counts_over_all_holes": {
+      "0": 84,
+      "1": 278,
+      "2": 329,
+      "3": 316,
+      "4": 219,
+      "5": 99,
+      "6": 42,
+      "7": 18,
+      "8": 9,
+      "9": 2,
+      "10": 2
+    },
+    "missing_first_label_ordinal": 1222,
+    "missing_first_label_index": 920697,
+    "raw_prefix_rows_after_pair_reversals": 64385,
+    "tail_contrast_rank_mod_2": 8189,
+    "prefix_rank": 16250,
+    "full_rank": 16251,
+    "last_pivot_ordinals": [
+      1,
+      1222,
+      1325,
+      5141
+    ],
+    "mandatory_rows_by_last_block_count": {
+      "2": [
+        1,
+        654,
+        1897
+      ],
+      "1": [
+        1001,
+        0,
+        7710
+      ]
+    },
+    "first_block_net_counts": [
+      1,
+      2
+    ],
+    "scalar_modes": [
+      1,
+      1
+    ],
+    "eta": "1/66035970"
+  },
+  {
+    "order": 5000011,
+    "generator_index": 790,
+    "generator_xy": [
+      3170227,
+      2923823
+    ],
+    "first_covering_suffix_slots": 3,
+    "nonisolated_holes_with_mandatory_count_two": 1482,
+    "missing_label_counts_over_all_holes": {
+      "0": 100,
+      "1": 277,
+      "2": 377,
+      "3": 380,
+      "4": 215,
+      "5": 130,
+      "6": 57,
+      "7": 32,
+      "8": 11,
+      "9": 3
+    },
+    "missing_first_label_ordinal": 4225,
+    "missing_first_label_index": 1130379,
+    "raw_prefix_rows_after_pair_reversals": 70737,
+    "tail_contrast_rank_mod_2": 8949,
+    "prefix_rank": 17746,
+    "full_rank": 17747,
+    "last_pivot_ordinals": [
+      1,
+      4225,
+      579,
+      7498
+    ],
+    "mandatory_rows_by_last_block_count": {
+      "2": [
+        1,
+        287,
+        8463
+      ],
+      "1": [
+        1172,
+        0,
+        872
+      ]
+    },
+    "first_block_net_counts": [
+      1,
+      2
+    ],
+    "scalar_modes": [
+      1,
+      1
+    ],
+    "eta": "1/78751050"
+  }
+]

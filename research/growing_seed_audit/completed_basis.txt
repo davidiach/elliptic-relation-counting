@@ -1,0 +1,232 @@
+The completed native basis
+==========================
+
+The original conditional-expectation masks and the original left-first row
+order are used throughout the theorems. The numerical certificates in section
+1 use the two saved prescribed seeds. Section 5 explicitly uses scaled controls.
+An infinite growing-arity family for the completed basis remains unproved.
+
+Normalize each block by subtracting its least native-address label. Write
+F_i for these translated sets, so 0 is the reference in every block. A real
+row is the signed, reduced occurrence vector for target minus source at a
+fixed nonzero displacement P in the prime-order group G. Group elements can
+be written in scalar coordinates with respect to any fixed generator.
+Let N=sum_i (|F_i|-1), M=product_i |F_i|. The selected square matrix B_0 is
+the lexicographically first rational basis as a set. In particular its rows
+in any initial key segment span that segment over Q. Indeed the first row
+not perpendicular to any of choose_real's null vectors lies outside the span
+of every preceding row. Every selected row belongs to the lex-first basis,
+and at termination their cardinalities agree.
+
+1. A conflicting pivot can be the last indispensable row
+--------------------------------------------------------
+
+For A=F_1 and S=sum_{i>1}(F_i+F_i), take a shift P outside S. With source
+all-reference and first target slot fixed to reference, the nonzero a in the
+second slot occurs exactly if P-a belongs to S. Suppose the rational span of
+within-a differences fills the reduced tail coordinate space. Then the
+prefix spans that entire space and a unit coordinate for each such a. It has
+no support on the h missing nonreference first labels.
+
+If A+S=G, every missing a occurs before the source changes. Take any such a.
+A target using a must have its other first-block label nonreference since
+P-a is absent from S. The earliest row using a must be selected because all
+earlier rows have zero on its coordinate. The pure prefix has nonempty
+count-one rows since P belongs to A+S. Consequently any nonisolated hole
+under these hypotheses gives both counts one and two in the completed
+basis. This last first-use argument also holds without the contrast-rank
+hypothesis. At the two exact seeds below A+S=G was verified.
+
+    order       generator coordinates       prefix rank    final rank   exact eta
+    4194403     (2211969,4051275)            16250          16251        1/66035970
+    5000011     (3170227,2923823)            17746          17747        1/78751050
+
+In each example exactly one first label a* is missing. Full tail contrast
+rank follows from an odd minor, found by binary elimination after deleting
+the reference column. The initial rows have first-block count one. The
+earliest row using a* pairs it with a different nonreference label. It is
+the single missing pivot. The second block also has both counts one and two
+on mandatory rows, witnessed by first occurrences of different first labels.
+Thus neither block has a constant nonzero count on the final basis.
+
+Set z=1 at the visible nonreferences of the first block and zero everywhere
+else, including a*. Every selected row evaluates to one on z, including the
+last row. Therefore the scores u_i(a)=a-P z_i(a) annihilate the completed
+basis modulo r. The verifier checks these scores are injective within each
+block, which proves the stated exact eta values. Over all shifts outside S,
+the first-use argument forces a conflicting first-block pivot at 1314 of
+1398 holes and 1482 of 1582 holes, respectively. Exact eta was evaluated at
+the two listed generators. See completed_conflict_results.json.
+
+2. A covering suffix always supplies a hole
+--------------------------------------------
+
+With the all-reference source, let C_t be the sums of the last t target
+slots, all earlier targets fixed at reference. We have C_0={0}, nested C_t,
+and C_{2m}=G by the Stage I double coverage. Take the least t with C_t=G.
+Choose any P outside C_{t-1}, a nonempty set of nonzero admissible input
+generators. This choice does not affect Stage I. Write j for the block
+containing the leftmost of the t slots, and ell=j-1 for the number of blocks
+strictly earlier than it. The core is the literal initial target cylinder
+with those t slots free and with all source slots at reference. It has a
+nonempty fiber at P. On every one of its rows the boundary block j has
+exactly k nonreferences:
+
+    k=1 if t is odd, and k=2 if t is even.
+
+For odd t the only free boundary slot cannot be reference. For even t
+using the reference in either slot gives a representation in C_{t-1},
+by commutativity of the two slots. This proves the assertion.
+
+On the actual growing schedule t >= m+1 eventually. For t=m the count
+of unordered choices for completely free pairs gives
+|C_m| <= (1+o(1)) K^2 q^m / 2^floor(m/2) = o(r). Here q=(r-1)T/p,
+q^m=(16+o(1))r, and every product of s consecutive block sizes is between
+q^s/K and Kq^s for an absolute K. For the last assertion, conditional
+expected mass after j fixed blocks divided by q^m is their product divided
+by q^j. Jensen applied to the bounded conditional potential places this
+ratio between absolute positive constants at every block boundary. See
+growing_arity.txt, sections 1 and 2, for constants and the ceiling estimates.
+
+3. Lifting to the entire unmodified basis
+-----------------------------------------
+
+Suppose first that the core rows have full rational rank on all coordinates
+in blocks j,...,m. Every earlier block i enters through one mandatory pivot
+per nonreference a. Take the all-reference source, all earlier target slots
+at reference, the two slots in block i set to 0,a, and the least possible
+tail. That tail exists for every a because its full doubled sumset contains
+C_t=G. This is the first occurrence of the coordinate for a in all native
+keys. It is a pivot for the actual selector. It has coefficient one on a
+and every other nonzero entry lies in strictly later blocks. These mandatory
+rows and the core's rational basis are independent and already number N.
+This identifies the entire selected basis without imposing any condition
+on their counts in block j. In coordinates ordered core first they form a
+block triangular extension with unit diagonal on the new coordinates.
+In particular every modular coset equality between core labels is exactly
+the same before and after completion.
+
+For an inverse-order rate, set z=1 at every nonreference of block j and
+zero on the other core labels. Core rows have value k. Extend z to earlier
+blocks in reverse block order. For a new a take k minus the sum of z over
+the tail of its mandatory pivot. Thus B_0 z=k*1 exactly over the integers.
+Writing L for the sum of blockwise max absolute values on assigned blocks,
+one step gives L_new <= k+3L, starting at L=1. Every z has magnitude at
+most 2*3^ell. The modular scores k a-P z_i(a) annihilate every selected
+row. For fixed z_i(a) and fixed score there is at most one a because
+k is a unit modulo r. Consequently
+
+    eta <= (4*3^ell+1)^m/M = r^(-1+o(1)) as an upper bound.
+
+This is a completed-basis implication for all arities. It needs full rank
+of the indicated critical fiber for at least one predecessor hole along an
+unbounded sequence. Its hole and the mandatory outer pivots are automatic.
+
+4. Allowing a rank deficit and arbitrary conflicting rows
+---------------------------------------------------------
+
+For each fixed choice of the free boundary label or unordered label pair,
+subtract one representative row in that slice from the other rows there.
+Suppose the pooled within-slice differences span the whole rational space
+of coordinates strictly after j. This is a sufficient, directly checkable
+condition. Those tail coordinates then belong to the rational core span.
+For the system of selected core equations with right side k, z=1 on the
+nonreference boundary labels and zero on the tail is a particular solution.
+All homogeneous solutions have zero tail. This holds for the selected core
+equations because they span the raw core rows rationally.
+
+For odd t the remaining homogeneous parameters are one per missing boundary
+label. For even t, form the graph on the nonreference boundary labels with
+edge xy whenever P-x-y is a doubled tail sum. Include loops and isolated
+vertices. The homogeneous boundary equations are f(x)+f(y)=0 on each edge.
+Propagation around an odd cycle, including a loop, forces zero. Each
+bipartite connected component contributes one free parameter with opposite
+signs on its two sides. Let h denote the resulting number of parameters.
+Thus the core rank is its coordinate dimension minus h. Every affine core
+boundary value has the form 1 or 1 +/- t_b for one parameter t_b.
+
+The earlier mandatory pivots of section 3 still belong to the completed
+basis, even if other pivots interleave with them. They lift these core
+values as integer affine functions of the h parameters. Count the absolute
+constant term along with the absolute parameter coefficients in their
+l1 norm. The sum of blockwise maxima starts at most two and evolves by
+L_new <= k+3L. Thus L <= 3*3^ell. Only h rows of the completed rational
+basis remain. Substitution gives an integer h-by-h coefficient matrix E.
+It is nonsingular over Q: a nonzero homogeneous parameter in its kernel
+would give a nonzero homogeneous solution of the full rational basis.
+Every original row uses at most four signed occurrences per block, so
+each row of E has l1 norm at most 12*3^ell. Therefore
+
+    0 < |det E| <= (12*3^ell)^h  (empty determinant = 1).
+
+Whenever r does not divide this determinant, the remaining equations are
+solvable modulo r. In particular (12*3^ell)^h < r suffices, independently
+of the identities or counts of those last h pivots. All tail labels strictly
+after j then have injective score k a, since z is zero on that tail.
+Consequently eta <= 1/product_{i>j}|F_i| <= r^(-1/2+o(1)) on the growing
+schedule. There are at least floor(m/2) such blocks. For bounded h, all
+blockwise scalar corrections take at most (6*3^ell+1)^(h+1) distinct
+values per block, from the integer affine coefficient bound before modular
+evaluation. This strengthens the upper bound to r^(-1+o(1)).
+
+For the original 2m-1-slot first-block test, one can use the sharper bound
+8^(h/2) in place of (12*3^ell)^h. Here h counts the missing nonreference
+first labels. The projection of each remaining row onto them is unmodified,
+and its squared norm is at most eight. All other first labels already have
+fixed correction one (reference zero). Thus if 8^(h/2)<r and the tail
+contrast condition holds, eta <= (h+2)/M for the completed basis. This
+version does not require isolation, A+S=G, or redundancy of later conflicts.
+
+When the critical t is odd there is also a general obstruction to strict
+redundancy. At this boundary A=F_j, S=C_{t-1} and A+S=C_t=G. The
+first-use argument of section 1 applies within the core block subtree:
+every P outside S with P-a outside S for any nonzero a forces a later
+count-two pivot in addition to the count-one pivot. At most |S| holes
+can be isolated since they must lie in S+a for any one fixed nonzero a.
+In particular, if m is even and t=m+1 on a sequence, at least
+r-2|C_m|=(1-o(1))r shifts force mixed counts in that boundary block.
+This statement is conditional on that critical slot length.
+
+5. Full-basis stress test and the unresolved step
+------------------------------------------------
+
+complete_small_bases.py computes the exact selected basis at every nonzero
+shift in the prior four scaled controls. It uses the original native order.
+For each suffix of the key and each attainable group sum it retains the
+lex-first rational basis of augmented vectors (v,1). Every discarded row
+is a combination of earlier rows with coefficient sum one, so fixing a
+common preceding slot preserves the dependency. Concatenating children in
+native order and taking a new basis therefore preserves every greedy pivot.
+After the full key is assembled, project away the last coordinate and take
+the rational greedy basis for the original rows. Exact rational RREF of
+the transpose gives the earliest pivot indices. Row vectors were decoded
+and checked against their original keys. Modular elimination then computes
+the actual quotient classes of the completed basis.
+
+All 42 nonzero shifts at each of m=3,4,5,6 had full modular rank and eta=1.
+All bases finished while the source was all-reference. The shortest
+covering suffixes had 3,4,4,5 slots respectively. No hole gave a rationally
+full critical core. The smallest rank deficits across holes were 3,2,4,1.
+These controls use E/F_31 of order 43, override m, and remove the 4096m
+floor. They disprove extrapolation from the bit rule and a clean covering
+prefix alone. They do not decide the infinite prescribed schedule.
+
+No proof here controls the actual ranks of the critical fibers, or their
+tail contrasts and remaining parameters, on an infinite family of the
+prescribed parity-affine seed. No such growing-arity full computation is
+claimed. The genuine schedule first permits m=3 at field bit length 65,535.
+
+Reproduction
+------------
+
+Run the following from this directory. The large examples read the native
+masks from the original exact seed replay. The first script uses NumPy, and
+the second uses python-flint. Both print JSON.
+
+    python -B completed_conflict.py case_4194403 case_5000011
+    python -B complete_small_bases.py scaled_prefix_results.json
+
+The saved transcripts are completed_conflict_results.json and
+complete_small_basis_results.json. A separate direct enumeration of target
+keys with integer Gaussian elimination matched every selected key for
+control shifts 1, 19, and 42 at arity three.

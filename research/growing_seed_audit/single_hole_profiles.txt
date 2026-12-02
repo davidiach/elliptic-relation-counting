@@ -1,0 +1,262 @@
+Cross-block profiles at one predecessor hole
+===========================================
+
+The infinite growing-m assertion for the completed selector remains open.
+The bounds below use the prescribed masks. The seven-block example in
+section 5 uses a scaled input and disproves a pairwise rank criterion.
+
+Use the normalization and native order of joint_rank.txt. Write A for the
+leftmost active block of the shortest covering suffix, n=|A|, S for its
+predecessor support, H=G minus S, and u=|H|. Thus 0 is in A, H is nonempty
+and A+S=G. At P in H a profile records one scalar subtotal in each active
+block. Write W_i for the span of the equal-pair replacements in block i
+exposed at this P. Deep blocks are those strictly after A. A deep profile
+is represented in the direct sum of their reduced coordinate spaces
+modulo W_i. All dimensions in this note are rational.
+
+At an odd shortest suffix, fixing the boundary label a defines a slice.
+Write J(P) for the span of deep profile differences taken within each such
+slice, pooled over a at this one P. All boundary coordinates vanish on
+these differences. Its dimension plus the sum of the deep local ranks
+is exactly the raw deep within-slice contrast rank. This follows by
+replacing one pair at a time in a profile and subtracting a representative
+in each slice. Full deep rank means this sum equals the total number of
+deep nonreference labels. Throughout, q is comparable to n and T, and
+q^m=(16+o(1))r on the genuine growing schedule.
+
+1. Visibility and the boundary part of completion
+-------------------------------------------------
+
+Let L=max_{z nonzero}|A intersect (z+A)|. The nonzero-difference quartic
+bound in shortest_suffix_rank.txt gives L=O(q^(1/4)(log q)^11) for the
+actual affine masks. Write v(P)=|{a in A : P-a in S}|. Then
+
+    average over H of n-v(P) <= (1+sqrt(1+4(u-1)L))/2.
+
+Indeed let I count the directed incidences P-a=Q, with P,Q in H. For
+each Q let d_Q count the incident P's. Two distinct P's have at most L
+common Q's. Thus I^2/u <= sum_Q d_Q^2 <= I+u(u-1)L. In particular if
+uL=o(n^2), a proportion 1-o(1) of the holes have (1-o(1))n visible
+boundary labels. At an odd suffix each of these gives a different deep
+profile, since its deep total is P-a.
+
+There is a stronger conclusion about the unchanged selector at an odd
+suffix. For every P construct the graph on A with xy an edge (loops
+allowed) iff P-x-y is in S. Mark 0 and the visible labels. Call the
+graph bad if it has an unmarked bipartite connected component. If
+uL<=n^2/8, the number of bad holes is at most
+
+    L binom(b,2) <= 32 L u^2/n^2,
+    b=|{Q in H : v(Q)<=n/2}|.
+
+For those b holes, the sets (Q-A) intersect H have size at least n/2
+and meet pairwise in at most L points. Counting incidences on H and
+using Cauchy-Schwarz gives (bn/2)^2 <= u(bn+b(b-1)L). Hence b<=8u/n.
+Every vertex x of the graph at P has a neighbor because P-x is in A+S.
+An unmarked bipartite component therefore has both parts nonempty.
+If its larger part has at least two vertices, take two of them. When
+each part has one vertex, take both. The chosen degrees are at most n/2. For
+either such x, Q=P-x is a hole and its visibility is exactly the degree
+of x. Thus P is in both Q+A and Q'+A for two distinct holes counted by b.
+There are at most L such P per unordered pair, proving the estimate.
+
+Consequently if u=o(q^(7/4)/(log q)^11), almost every hole passes this
+boundary graph test. At any passing hole with full deep within-slice
+rank, the native doubled-boundary pivots and subsequent unit pivots give
+eta <= (2*3^j+1)^m/M = r^(-1+o(1)), where j is the boundary block index.
+The completion implication is proved in shortest_suffix_rank.txt,
+section 2. Boundary visibility alone does not furnish the deep rank.
+
+2. A lower bound on the independent deep profiles actually exposed
+-----------------------------------------------------------------
+
+Let N be the number of distinct deep profiles at a fixed hole, of either
+parity. Their affine dimension after the deep local quotients is at least
+
+    log N / (C log log p)
+
+on sufficiently large genuine inputs, with an absolute C. If N_a profiles
+occur in a single fixed boundary slice, the same bound with N_a in place
+of N holds for differences inside that slice. For an even boundary one
+can fix its unordered label pair. Thus in the odd small-hole regime of
+section 1, almost every hole supplies Omega(log q / log log p) independent
+deep profile differences when the boundary labels may vary. A separate
+lower bound on N_a is needed to use this estimate inside a slice.
+
+One sufficient estimate only counts total residues. At an odd suffix let
+V be the set of residues represented by fewer than K distinct deep
+profiles, v=|V|. If v=o(un) and vL=o(n^2), then at almost every hole
+almost every boundary label gives a slice containing at least K profiles.
+Indeed if I counts P-a in V for P in H and a in A, Cauchy-Schwarz
+on V gives I^2 <= v(I+u(u-1)L) by the same common-neighbor count.
+Thus I/(un) <= v/(un)+sqrt(vL)/n=o(1). This gives fixed-boundary rank
+at least log K/(C log log p) at the indicated holes. Even taken at its
+maximum value this counting bound cannot supply the necessary logarithmic
+rank scale from joint_rank.txt, since there are at most M^2=O(r^2) profiles.
+
+Here are the height and separation details. For each deep block use the
+single-block characteristic-zero lift from joint_rank.txt, section 2.
+It preserves signed pair-total identities and specializes to the actual
+curve and raw points. The parameter field has bounded absolute degree.
+The parameters can also be chosen of absolute logarithmic height O(log p).
+Indeed in Grosu's proof of Lemma 29 the number of parameters and degrees
+for one block are fixed. Step 1 keeps coefficient 1-norms <=(1+T)^C
+through the bounded number of elimination steps. In Step 2 a free
+coordinate is an integer in [0,p). A constrained coordinate is a root
+of a nonzero previously constructed polynomial, specialized in the
+already chosen coordinates. The coefficient heights of this fixed-degree
+polynomial are O(log p) by induction. The projective height bound for a
+root follows by dividing by its nonzero leading coefficient and applying
+the local root bound at all places. This proves the asserted uniformity.
+
+The lifted raw points have x-coordinate Uj+V for 0<=j<T and hence
+x-height O(log p). To bound their canonical heights, the degree-four
+duplication formula on the x-line gives
+h(x(2D)) <= 4h(x(D))+O(1+h(curve coefficients)). Iteration and division
+by 4^k yield the same O(log p) bound. Map a pair subtotal s to the sum
+of the two lifted points minus twice the lifted reference. Equal-sum
+choices have the same image.
+The map is induced by a linear map on reduced incidence vectors modulo
+W_i, with values in the finitely generated group of lifted points
+tensored with R. Give the direct sum over the deep blocks the Euclidean
+norm from the individual Neron-Tate pairings. Each profile image is in
+a ball of radius O(sqrt(m log p)).
+
+Two distinct profiles differ in at least one coordinate. There the
+difference is a sum of four signed raw points, since the references
+cancel. It is defined over an extension of the parameter field of degree
+at most 16. Its reduction has order r. Bounded-degree torsion is uniformly
+bounded, so this difference has infinite order for large r. Masser's
+Corollary 2 also gives a sufficient polynomial bound in log p. By his
+Corollary 1 with bounded degrees and logarithmic Weierstrass height O(log p), its canonical
+height is >=c(1+log p)^(-C0) for absolute c,C0. This use of bounded degree
+applies to a single coordinate difference, irrespective of the degree
+of the compositum containing the entire profile set. Thus distinct images
+are separated by (1+log p)^(-O(1)). Disjoint balls of half this radius
+in their affine span give N <= (1+C sqrt(m)(1+log p)^C1)^k, where k
+is its dimension. This proves both estimates.
+
+Codrut Grosu, F_p is locally like C, Lemma 29, Steps 1 and 2.
+https://arxiv.org/pdf/1303.2363
+D. W. Masser, Counting points of small height on elliptic curves, p. 249.
+https://www.numdam.org/article/BSMF_1989__117_2_247_0.pdf
+
+A second regime follows directly from the seed's terminal moment. If
+t=2m, EVERY hole has at least c q^(3/4)/(log q)^11 deep profiles.
+To prove this let f be the one-copy short count, of mass M. The terminal
+bound gives r||f||_2^2/M^2 <= (373/336)/(M/q^m)^2 < 4/3, using the
+prefix size bound M/q^m>=0.94. Cauchy-Schwarz on f-M/r and its reflected
+translate gives (f*f)(P) >= (2/3)M^2/r > 8M for large inputs. It counts
+ordered pairs of full short tuples. If all deep blocks use their single
+exceptional pair subtotal (opposite raw points), the boundary subtotal
+is uniquely determined by P. At most M ordered assignments have this
+profile, since a first tuple fixes every partner. For any other deep
+profile, one ordinary pair subtotal has at most O(q^(1/4)(log q)^11)
+ordered pairs, whereas any subtotal in a block i has at most |F_i|.
+The entire profile therefore contributes at most
+O(M q^(-3/4)(log q)^11) assignments. Subtraction and division give
+the claim and hence the rank bound in this regime as well. This count
+allows the boundary pair to vary.
+
+3. A sufficient pattern of switches at the logarithmic rank scale
+----------------------------------------------------------------
+
+The following condition gives an actual lower bound on dim J(P) for an
+odd hole P. Fix a deep assignment and disjoint nonempty groups of deep
+blocks B_0,...,B_s of size at most a FIXED K. Suppose that for each j>0
+there are at least delta*n distinct boundary labels a admitting two
+completions at P. One changes only B_0 from the fixed assignment and the
+other changes only B_j. Here delta>0 is fixed. The label sets may depend
+on j. Then
+
+    dim J(P) >= s (c_delta log q-O_delta(1)).
+
+Subtract the two profiles with the same a and project away B_0. Each
+result is supported only on B_j. For this j apply the bounded-group lift
+of joint_rank.txt to the boundary block and B_j together, requiring
+signed relations of length at most 4K+2. All other blocks were fixed in
+the B_j completion. Hence the lifted sum over B_j plus the lifted
+boundary point is the same for all these a, by comparing two such
+completions. After subtracting the fixed B_j assignment, the images of
+the projected contrasts are therefore a common translate of the negatives
+of the lifted boundary points. This group-sum map kills the local W_i.
+
+For completeness, a dense subset of boundary labels gives Omega(q)
+occupied addresses in one parity window. Omega_delta(q) consecutive
+address pairs have the same nonzero bounded gap, by sorting and summing
+the gaps. In the lifted curve, those pairs lie on the bounded-degree
+genus-at-least-two curve x(Y)-x(X)=constant in E x E. Uniform
+Mordell-Lang bounds their number exponentially in the rank of the group
+generated by those labels, as detailed in joint_rank.txt, section 2.
+The affine dimension of the lifted labels loses at most one from their
+linear rank. This proves the bound on each B_j, and disjoint supports
+after the projection allow the ranks to add. For s proportional to m
+this yields Omega(log r) independent fixed-boundary contrasts at ONE hole.
+Z. Gao, T. Ge and L. Kuehne, The Uniform Mordell-Lang Conjecture, Thm. 1.1.
+https://pmihes.centre-mersenne.org/articles/10.5802/pmihes.26/
+
+The argument supplies rank given these simultaneous completions. Their
+existence on an infinite prescribed family is unproved. Also the required
+deep quotient dimension is a measured dimension of the masks, potentially
+larger than Omega(log r). Reaching that order alone does not certify eta.
+
+4. How an integer score can obstruct the tail rank
+--------------------------------------------------
+
+If there is one nonzero scalar c mod r and integer scores z_i(x)
+congruent to cx on each deep block (z_i(0)=0), with
+
+    2 sum_i (max z_i - min z_i) < r,
+
+every doubled tail total has a unique possible integer score at its
+group residue. In fact all scores lie in one common interval of length
+<r, and agree modulo r at equal totals. Thus this nonconstant linear
+functional annihilates every local replacement and every fixed-boundary
+contrast at every hole of that suffix. This obstructs full tail rank
+even if projecting away any one deep block hides the dependence.
+
+5. Exact seven-block and five-block checks
+-----------------------------------------
+
+Use y^2=x^3+44 over F_73 of order 67, with enumeration point (3,12).
+The scaled m=7 input uses width 4, omits the 4096m floor, and uses the
+exact original CE bit decisions and native selector. Its terminal
+potential is below 373/336. Its shortest covering suffix has seven
+slots and its predecessor holes are 52 and 56. At shift 56 the input
+generator is (51,28). All three nonreference boundary labels are visible.
+There are 56 unordered raw rows and 44 profiles. In the three deep
+blocks the reduced widths are 3,3,3. The fixed-boundary raw contrasts
+project to rank 6 on EACH pair of blocks. Their joint rank is 8 out of
+9. Two dimensions are local and six further dimensions come from the
+fixed-boundary profiles. The full critical core consequently has rank
+11 out of 12. The completed native determinant is -53, a unit modulo
+67, and eta=1. An independent scan of native keys 0 through 14,745,638
+checked 220,795 admissible ordered rows against the exact rational span
+of earlier pivots and recovered all 19 selected keys. At the other hole
+the completed determinant is 54 and eta=1 as well.
+
+The missing tail score in native nonreference order is
+
+    (2,8,6 | 1,4,3 | 12,-6,14).
+
+Multiplication by -4 gives every normalized deep label modulo 67.
+All integer doubled tail totals lie in [-12,52], width 64. For boundary
+labels 42,53,59, the fixed tail scores at shift 56 are 30,16,51.
+This verifies the obstruction from section 4 directly. It uses all
+three deep blocks, explaining the full pair projections.
+
+For comparison, on the saved F_79 five-block positive control at shift
+56, two local directions and seven additional fixed-boundary profile
+directions fill the nine deep coordinates. The three boundary slices
+2,21,50 alone yield a nine-by-nine tail contrast minor of absolute
+determinant 67. The unchanged selector gives eta=1/3240. On the F_29
+five-block negative control at shift 17, the corresponding ranks are
+four local plus two further directions in dimension seven and eta=1.
+
+Reproduce the prescribed bit minimizations at the stated scaled widths,
+the rational eliminations and the completed bases from this directory with
+
+    python -B fixed_boundary_profiles.py
+
+No step in these checks changes the selector. None of the three field
+sizes realizes the growing-m schedule at the supplied arity.

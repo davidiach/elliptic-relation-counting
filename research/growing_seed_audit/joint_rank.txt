@@ -1,0 +1,250 @@
+Joint rank of the exposed pair sums
+===================================
+
+The existence of a predecessor hole forcing eta to zero on an infinite
+growing-arity family of the prescribed conditional-expectation masks
+remains open. The results below give a necessary lower bound on genuinely
+joint rank for those masks, a sufficient rank test for the completed
+selector, and exact passing and failing examples on scaled affine inputs.
+
+Write G=Z/r in scalar coordinates, q=(r-1)T/p and M=product |F_i|.
+Subtract each block's first native label, leaving reference zero. At the
+shortest covering suffix of length t, choose P outside its predecessor.
+Fix the source and earlier target slots at reference. Each active block
+contributes one or two target slots. The leftmost active block j has a
+constant count k of nonreference occurrences on this fiber, equal to 1
+for odd t and 2 for even t. On the genuine growing prime-order schedule,
+T is comparable to q, T=p^{o(1)}, |F_i| is comparable to q uniformly,
+q^m=(16+o(1))r and t>=m+1 eventually. See growing_arity.txt and
+completed_basis.txt for these seed-path estimates and the prefix order.
+
+1. Exact joint rank at a single hole
+------------------------------------
+
+For each active i let V_i(s) be the reduced incidence vectors of its
+allowed unordered pair, or its single label, of normalized group sum s.
+A profile is the list (s_i) of block sums occurring at P. For each exposed
+sum fix v_i(s) in V_i(s). Let W_i be the rational span of all differences
+v-v_i(s) for all exposed s and v in V_i(s). Then
+
+   rank_Q(core) = sum_i dim W_i
+       + rank_Q { (v_i(s_i) mod W_i)_i : (s_i) a profile at P }.
+
+For a fixed profile the choices in different blocks form a Cartesian
+product. Replacing just one choice realizes every indicated within-block
+difference. After quotienting by their direct sum only the stated
+representatives remain. This also proves the formula when a group of
+blocks is treated as one block and its subtotal is used. Adding ranks of
+the coordinate projections can overestimate the rank.
+
+There is a sufficient test allowing a deficit without controlling the
+height of any rational null vector. Put b equal to the number of active
+blocks, h equal to their reduced dimension minus the rational core rank,
+and choose one profile s^0. In the scalar field define
+
+   d = b - rank_{F_r} { s - s^0 : s a profile at P }.
+
+If d>h and r>b, the unchanged completed selector has
+
+   eta <= 2 / (min_active |F_i|)^(d-h).
+
+Indeed each vector lambda perpendicular to the profile differences makes
+sum_i lambda_i s_i constant, say C=lambda.s^0. Use scores lambda_i a
+on each active block. Subtract C/k on the nonreferences of block j.
+These scores annihilate every selected core row. The score assignment is
+linear in lambda and injective for the growing block sizes, because a
+nonzero slope gives distinct scores on the nonreferences even in the corrected block.
+Extend to the earlier blocks by the mandatory unit pivots described in
+completed_basis.txt section 3. The first row using a given earlier label has
+that label with coefficient one and all its other coordinates later, since
+the suffix covers G. Its annihilation therefore determines its score
+linearly in lambda. Exactly h selected rows remain and impose at most h
+scalar linear conditions. The surviving slope space has dimension >=d-h.
+It has at least d-h active coordinates on which some slope is nonzero.
+Since r>b, a union of b proper hyperplanes does not cover that space. One
+surviving vector is nonzero in all those coordinates. On each resulting
+block the largest score multiplicity is one, except for a possible
+reference collision in block j where it is at most two. Equal quotient
+classes have equal scores, which proves the bound.
+
+2. Local affine relations leave logarithmically many rational directions
+----------------------------------------------------------------------
+
+For every sufficiently large input on the genuine growing prime-order
+schedule and EVERY active paired block i, even using ALL its equal-pair-sum
+contrasts leaves codimension at least c log q in its |F_i|-1 reduced
+coordinates. The constant c>0 is absolute. Restricting to the sums exposed
+at a particular hole preserves the lower bound.
+
+More generally fix a positive integer K. Partition the strictly deeper
+fully free blocks in any fashion into groups of at most K blocks. Within
+each group allow all replacements of target assignments having the same
+subtotal. Even if all such replacements are available, they leave at
+least c log q independent rational directions per group. The input threshold
+can depend on K. Directions from disjoint groups have disjoint coordinates.
+Consequently a critical core of rational deficit h requires at least
+
+   c * (number of groups) * log q - h
+
+independent dimensions from its joint subtotal profiles after projection
+onto the deeper blocks. For fixed K this is Omega_K(log r)-h. In
+particular the lower bound is present even after discarding the entire
+boundary block. If the goal is full tail rank from differences in fixed
+boundary slices, the same lower bound, with h=0, must come from profile
+differences in those slices. An estimate for the number of distinct sums
+in each block cannot establish this joint rank.
+
+Proof of the characteristic-zero lift. Fix a group of at most K blocks.
+In each parity window its raw abscissa has the form U n+V in F_p,
+0<=n<T, U nonzero. Regard the two curve coefficients and the window
+parameters U,V as variables. There are at most 2+4K distinct parameters
+(equal parameter values may be identified). For every signed zero sum of
+at most 4K raw points include the summation-polynomial equation on the
+corresponding abscissas. Include the equations for shorter such sums as
+well, including equality of abscissas at length two. Semaev's theorem
+gives universal integer polynomials on a short Weierstrass equation for
+these fixed lengths. After substituting U n+V, their degrees in the
+parameters are bounded in terms of K alone, and their coefficient
+1-norms are bounded by (1+T)^{O_K(1)}. The number of equations may grow.
+
+Apply Grosu's Lemma 29 in its separate coefficient-norm and degree form.
+For fixed variable count and degree its size condition holds when the
+coefficient norm is p^{o(1)}. The lemma preserves all these equations over
+a number field of bounded degree depending on K, and gives a ring map
+taking the lifted parameters to the prescribed residues. Nonsingularity
+and nonzero window slopes persist. To realize the specialization at a
+place above p, take a valuation ring dominating the parameter ring
+localized at the kernel of its map to F_p and restrict it to the field
+generated by the parameters. Extend the place to an algebraic closure. The integral Weierstrass
+coefficients and its unit discriminant give good reduction.
+
+Each raw abscissa now lifts as U n+V, and the two possible ordinates
+reduce to two distinct roots, since affine points in this odd-order
+subgroup have nonzero ordinate. Choose the sign reducing to the actual
+point. To verify all the signs simultaneously, first take a signed
+zero-sum tuple minimal under deletion of a nonempty proper zero-sum
+subtuple. The lifted summation equation gives some choice of signs adding
+to zero. Reducing it gives another sign pattern on the same residue
+points. Twice the sum of the terms whose signs changed must vanish.
+Since 2 is invertible in G, a proper nonempty change would contradict
+minimality. The signs therefore agree up to global reversal, so the
+chosen signed tuple sums to zero upstairs. Splitting any remaining
+tuple into minimal subtuples proves the assertion, including repetitions.
+Equal normalized subtotals within the fixed group have equal raw totals
+because both assignments use the same number of slots per block.
+Their difference uses at most 4K points, hence lifts.
+
+Igor Semaev, Summation polynomials, section 2 and Theorem 1.
+https://eprint.iacr.org/2004/031.pdf
+Codrut Grosu, F_p is locally like C, Lemma 29.
+https://arxiv.org/pdf/1303.2363
+
+Proof of the logarithmic dimension. Work first in any one block. The
+lifted raw points generate a finitely generated group Gamma in the new
+elliptic curve over the algebraic numbers. At least delta*T occupied
+integer addresses occur in one parity window, for an absolute delta>0
+from the genuine block-size estimate. After sorting these addresses,
+the sum of their consecutive gaps is <T. A positive multiple of T gaps
+therefore have one and the same value e in [1,ceil(4/delta)]. The
+corresponding ordered pairs of lifted points lie in Gamma x Gamma on
+the curve X in E x E with x(Q)-x(P)=U e, a nonzero constant D.
+
+The closure of X is a geometrically irreducible curve of bounded degree
+and genus at least two after normalization. Writing f for the separable
+cubic, its function field is obtained from the x-line by adjoining
+sqrt(f(x)) and sqrt(f(x+D)). The branch sets of the two quadratic covers
+are different because a three-element set of finite roots in characteristic
+zero cannot be invariant under a nonzero translation. The extension is
+biquadratic. At every point in the union of the branch sets the inertia
+order is two over the algebraically closed constants, including common
+branch points. The union size B is between five and seven, including
+infinity, so Riemann-Hurwitz gives genus B-3>=2. Each projection from X
+to E has degree two. For example the product polarization formed from
+O_E(3[0]) has degree twelve on X. A curve of this genus contains no
+positive-dimensional abelian coset.
+
+Gao-Ge-Kuehne's uniform Mordell-Lang theorem therefore bounds the
+number of these points by C^(1+2 rank Gamma) with absolute C>1,
+independently of the lifted curve and field. They are distinct by their
+addresses, and there are at least c' T of them. This yields
+rank Gamma >= c'' log T - O(1). Subtracting one raw reference from
+each point costs at most one rank in the block. Now map reduced label
+coordinates to lifted point differences tensored with Q. Every allowed
+within-group contrast maps to zero. The image contains the normalized
+points of this chosen block and so has dimension >= c log q. Taking
+the direct sum over a partition proves the claimed codimension. Finally,
+projection of a rational core of deficit h followed by this map loses at
+most h dimensions of its total image. The images of rows depend only on
+their group subtotals, proving the profile rank requirement.
+
+Ziyang Gao, Tangli Ge and Lars Kuehne, The Uniform Mordell-Lang
+Conjecture, Theorem 1.1.
+https://pmihes.centre-mersenne.org/articles/10.5802/pmihes.26/
+
+There is also an integral version of the particular scalar slope. The
+lifted points all lie over a compositum L of quadratic extensions of the
+bounded-degree parameter field. For sufficiently large r, E(L) contains
+no point of order r. Otherwise the commuting involutions of Gal(L/K_0),
+where K_0 is the parameter field, have a simultaneous eigenvector in the
+nonzero F_r-space E(L)[r]. Its character takes values in {1,-1}, so that
+point is defined over an extension of K_0 of degree at most two,
+contradicting Merel's uniform torsion bound. Reduction from the group
+generated by the finitely many lifted points into G thus kills its
+torsion. The scalar map to Z/r on that group lifts to a homomorphism
+to Z by lifting the images of a free basis. Subtract the relevant
+references. This gives integer scores congruent to the original scalar
+labels, annihilating all the above within-group differences over Z. This
+assertion is about each fixed group of blocks. The proof does not glue
+such homomorphisms across arbitrary profiles of a growing suffix.
+
+Loic Merel, Bornes pour la torsion des courbes elliptiques sur les
+corps de nombres.
+https://perso.imj-prg.fr/wp-content/uploads/merel-pub/torsion.pdf
+
+3. A joint-rank witness and a failed marginal-rank test
+------------------------------------------------------
+
+Both five-block examples below use the CE bit minimizer, its original
+tie rule, the actual elliptic points in the selected parity-affine
+windows, and the unchanged selector. The arity is supplied, the 4096m
+floor is removed, and the width uses the ceiling of the fifth root of
+16r. Both terminal potentials are below 373/336. They are finite
+controls. The actual bit-length schedule first allows m=3 at 65,535 bits.
+
+For y^2=x^3+70 over F_79, r=67 and the block sizes are 3,6,6,5,6.
+The shortest covering suffix has five slots and its predecessor has
+exactly one hole, shift 56 with respect to (3,27), namely P=(67,1).
+Its 27 unordered rows have 24 different sum profiles. Within-block
+pair contrasts contribute only 0,1,1 dimensions in the three active
+blocks. Profile representatives contribute another 12, filling all 14
+dimensions. The core's native rational basis has determinant -67.
+The full selected basis also has determinant -67, modular corank one
+and singleton quotient classes in every block. Thus eta=1/3240=1/M.
+
+For y^2=x^3+5x+25 over F_29, r=31, take shift 17 relative to the
+enumeration point in the transcript. At the five-slot critical fiber
+there are 29 unordered rows, and the marginal ranks 4,3,4 fill their
+respective coordinate spaces. There are 20 profiles, but the joint
+rational rank is 10 in dimension 11. The completed determinant is 29,
+which is a unit modulo 31, and eta=1. In particular even a single
+missing dimension, many more raw rows than columns, full block
+projections, and the CE terminal bound can coexist with eta=1.
+
+An even-suffix control on y^2=x^3+2x+8 over F_31 has order 31, m=4,
+and a four-slot hole at shift 23. One local contrast and nine dimensions
+from the joint profiles give rank ten in dimension ten. The native core
+determinant is 62 and the completed eta is 1/540.
+
+joint_hole_rank.py checks the quotient-of-profiles rank against an
+independent rational elimination on the expanded unordered fiber. The
+completion replay preserves native order via augmented suffix bases and
+counts the actual modular quotient classes. joint_hole_witnesses.json
+contains the masks, seeds, hole statistics, selected keys, determinants
+and class modes. A separate direct native scan matched every selected
+key in the three cases, after examining respectively 35,509, 10,443 and
+6,174 admissible ordered rows. Its elimination prime 2^127-1 is above
+the Hadamard bound for every relevant minor in these small dimensions.
+
+    python -B joint_hole_rank.py 79 70 5 --complete 56
+    python -B joint_hole_rank.py 29 25 5 --curve-a 5 --complete 17
+    python -B joint_hole_rank.py 31 8 4 --curve-a 2 --complete 23

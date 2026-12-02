@@ -1,0 +1,93 @@
+[
+  {
+    "arity": 3,
+    "order": 43,
+    "dimension": 25,
+    "shifts_requiring_a_later_source": 0,
+    "defect_histogram": {
+      "0": 42
+    },
+    "eta_histogram": {
+      "1": 42
+    },
+    "first_covering_suffix": {
+      "free_slots": 3,
+      "prior_holes": 17,
+      "core_dimension": 17,
+      "core_deficit_histogram": {
+        "10": 1,
+        "6": 3,
+        "4": 4,
+        "3": 4,
+        "5": 2,
+        "7": 3
+      }
+    }
+  },
+  {
+    "arity": 4,
+    "order": 43,
+    "dimension": 23,
+    "shifts_requiring_a_later_source": 0,
+    "defect_histogram": {
+      "0": 42
+    },
+    "eta_histogram": {
+      "1": 42
+    },
+    "first_covering_suffix": {
+      "free_slots": 4,
+      "prior_holes": 2,
+      "core_dimension": 12,
+      "core_deficit_histogram": {
+        "3": 1,
+        "2": 1
+      }
+    }
+  },
+  {
+    "arity": 5,
+    "order": 43,
+    "dimension": 16,
+    "shifts_requiring_a_later_source": 0,
+    "defect_histogram": {
+      "0": 42
+    },
+    "eta_histogram": {
+      "1": 42
+    },
+    "first_covering_suffix": {
+      "free_slots": 4,
+      "prior_holes": 10,
+      "core_dimension": 7,
+      "core_deficit_histogram": {
+        "5": 5,
+        "4": 3,
+        "6": 2
+      }
+    }
+  },
+  {
+    "arity": 6,
+    "order": 43,
+    "dimension": 19,
+    "shifts_requiring_a_later_source": 0,
+    "defect_histogram": {
+      "0": 42
+    },
+    "eta_histogram": {
+      "1": 42
+    },
+    "first_covering_suffix": {
+      "free_slots": 5,
+      "prior_holes": 6,
+      "core_dimension": 11,
+      "core_deficit_histogram": {
+        "4": 3,
+        "1": 1,
+        "6": 1,
+        "5": 1
+      }
+    }
+  }
+]

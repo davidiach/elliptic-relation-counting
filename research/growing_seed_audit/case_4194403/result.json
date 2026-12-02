@@ -1,0 +1,86 @@
+{
+  "curve": {
+    "p": 4190677,
+    "r": 4194403,
+    "T": 8186,
+    "root": 2,
+    "curve_b": 2,
+    "bx": 1,
+    "by": 1711581,
+    "q": 8193
+  },
+  "generator": [
+    2294087,
+    2778235
+  ],
+  "seed": [
+    [
+      [
+        1323903,
+        1373671
+      ],
+      [
+        1323903,
+        1373642
+      ]
+    ],
+    [
+      [
+        1323903,
+        393045
+      ],
+      [
+        1323903,
+        393143
+      ]
+    ]
+  ],
+  "block_sizes": [
+    8063,
+    8190
+  ],
+  "product_mass": 66035970,
+  "collisions": 1105495640,
+  "supported_group_values": 4194402,
+  "chi_squared": "13807244753101/218037466692045",
+  "potential": "181713432512388079003383326141349422662993/173730944767561473824566178399587561792032",
+  "terminal_bit_crosschecks": [
+    {
+      "bit": 2,
+      "direct_gap": "6340385344583092318915808/17561773718329"
+    },
+    {
+      "bit": 1,
+      "direct_gap": "1442346758504197076251506/17561773718329"
+    },
+    {
+      "bit": 0,
+      "direct_gap": "689499082013222003713343/17561773718329"
+    }
+  ],
+  "certificate": {
+    "order": 4194403,
+    "generator_index": 2435809,
+    "z": 0,
+    "prefix_length": 8063,
+    "mask_sizes": [
+      8063,
+      8190
+    ],
+    "binary_contrast_rank": 8188,
+    "centers_examined_for_rank": 4340,
+    "active_first_labels": 8061,
+    "later_unit_pivots": [
+      0,
+      2
+    ],
+    "prefix_rows_checked": 63828,
+    "scalar_modes": [
+      1,
+      1
+    ],
+    "full_dimension": 16251
+  },
+  "eta_lower_bound": "1/66035970",
+  "eta_upper_bound": "1/66035970"
+}

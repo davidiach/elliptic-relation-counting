@@ -1,0 +1,42 @@
+[
+  {
+    "order": 4194403,
+    "tail_holes": 1398,
+    "isolated_holes": 84,
+    "tested_shift": 16969,
+    "generator": [
+      2159875,
+      1308195
+    ],
+    "prefix_rows": 65600,
+    "tail_contrast_rank": 8189,
+    "rational_rank": 16251,
+    "first_block_net_count": 1,
+    "scalar_modes": [
+      1,
+      1
+    ],
+    "eta_upper": "1/66035970",
+    "eta_lower": "1/66035970"
+  },
+  {
+    "order": 5000011,
+    "tail_holes": 1582,
+    "isolated_holes": 100,
+    "tested_shift": 4831,
+    "generator": [
+      430249,
+      2121721
+    ],
+    "prefix_rows": 70635,
+    "tail_contrast_rank": 8949,
+    "rational_rank": 17747,
+    "first_block_net_count": 1,
+    "scalar_modes": [
+      1,
+      1
+    ],
+    "eta_upper": "1/78751050",
+    "eta_lower": "1/78751050"
+  }
+]
