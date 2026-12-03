@@ -4,6 +4,8 @@ How much information about a discrete logarithm survives when many elliptic-curv
 
 ## Research results
 
+**[One-page research brief](research/brief/elliptic-curve-research-brief.pdf)** · 3 December 2026 · A nontechnical overview of the two conditional results, their comparison baselines, and what remains unproved. [Build source](research/brief/)
+
 **[A polynomial certificate for deterministic elliptic-curve relation systems](research/fixed_shift_gram/manuscript.pdf)** · 27 November 2026
 
 Summing relations can lose rank. The fixed-shift paper assigns a polynomial weight to each relation and proves that the resulting matrix has a nonzero determinant. For a nonsingular elliptic curve over a prime field of characteristic greater than three whose rational points form a group of prime order, a random evaluation yields a discrete-log algorithm with expected bit time $2^{O(b/(\log_2 b)^{1/4})}$, where $b$ is the field bit length. The bound assumes the closed Boolean tensor-contraction theorem of Liu, Zhang and Ren. Finding suitable evaluations deterministically within the same time bound for every input remains open. The paper's short evaluation list applies only when its no-wrap guard holds, which needs $m\ge46$, that is $b+2>2^{45^4}$ under the published tuning. Smaller inputs use the full-grid fallback. [Theorem and assumptions](MAIN_RESULT.md) · [Source](research/fixed_shift_gram/manuscript.typ) · [Open questions](OPEN_PROBLEMS.md)
