@@ -1,0 +1,7 @@
+CODECS: 80 parameter cases, 1526 lexicographic rank/unrank checks, 80 invalid codes rejected.
+WEIGHTED: 40 signed marked tensor checks, 14303 modular digit coefficients, up to 830 combined input-weight bits; 546 residue checks.
+PRECISION CONTROL: nonzero count 2^129 is zero modulo 256; exact marked reconstruction succeeds.
+EPOCHS: 72 independent full-tape / compiled-frontier comparisons, 594 coarse patterns, 778 frontier states, 354 exact-weight profile branches; 63 accepted paths across tests, 15 excluded by guards.
+CONTROLS: duplicate labeled transitions counted twice; a live block with two changes fails cap one; final dead writes do not trigger cap zero.
+PARAMETERS: 31 normalized exact root-precision comparisons; 2 finite log-size settings fail the sufficient bound (retained). No contraction recursion executed.
+All completed assertions passed.
