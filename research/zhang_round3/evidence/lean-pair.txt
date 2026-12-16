@@ -1,0 +1,4 @@
+'PairDigits.pack_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDigits.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDigits.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairDigits.clock' depends on axioms: [propext, Classical.choice, Quot.sound]

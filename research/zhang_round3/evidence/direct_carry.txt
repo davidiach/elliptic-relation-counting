@@ -1,0 +1,2 @@
+2010 brute-force minima and increment bounds passed
+882 five-coordinate witnesses and width bounds passed

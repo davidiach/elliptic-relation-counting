@@ -1,5 +1,7 @@
 # A smaller constant in polynomial space and a sharp count at one-third time
 
+> [Latest comparison and review guide](../zhang_round3/README.md) · This directory preserves an earlier stage of the argument. Later notes sharpen the resource bounds.
+
 Research draft for elliptic-relation-counting, 16 December 2026. Prepared with Codex. The results are mathematical arguments subject to review. The previous [source and proof audit](../zhang_rates/README.md) applies to Zhang's released theorem only.
 
 ## Main results

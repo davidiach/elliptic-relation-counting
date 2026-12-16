@@ -4,7 +4,13 @@ The [fixed-shift paper](fixed_shift_gram/manuscript.pdf) develops the matrix cer
 
 ## Independent proof check and alternative methods
 
-[Zhang’s exported search theorem and the one-third target](zhang_rates/README.md) records two kernel replays, restrictions on universal branch recovery and carried digit weights, and proposed refinements of the written algorithm. The general one-third exponent remains open in this investigation.
+Start with [the comparison and review guide](zhang_round3/README.md). These research drafts use the deterministic elliptic-net approach. The unrestricted one-third exponent remains open here.
+
+| Stage | Contents |
+|---|---|
+| [Proof audit](zhang_rates/README.md) | Two kernel checks of Zhang’s released search theorem, source inventory, statement inspection and initial tests of alternative methods. |
+| [Joint Laurent index](zhang_next/README.md) | Polynomial-space reduction to $3\sqrt{21}$ and a one-third test with coefficient $6.5$. These are intermediate results used by the next stage. |
+| [Block packing and coverage](zhang_round3/README.md) | Proposed polynomial-space coefficient $13.6346044332\ldots$, restricted-family coefficient $1.93$, coverage estimates and obstructions to the unrestricted improvement. |
 
 ## Fixed-shift equations and prescribed fibers
 

@@ -1,5 +1,7 @@
 # Checking Zhang's proof and testing the one-third target
 
+> [Latest comparison and review guide](../zhang_round3/README.md) · This directory preserves an earlier stage of the argument. Later notes sharpen the resource bounds.
+
 **16 December 2026 · Research notes for elliptic-relation-counting.** The linked search proof passed two external kernels. I obtained no general $L_q[1/3]$ algorithm or smaller leading time constant. These are exploratory mathematical results prepared with Codex. The new arguments have not received independent human review.
 
 ## Which bound was checked?

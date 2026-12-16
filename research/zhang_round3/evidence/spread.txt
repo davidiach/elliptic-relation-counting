@@ -1,0 +1,5 @@
+D = 3 squared large-set cost 966931063/1166400000000 squared suppression 35721/39062500
+D = 11/5 squared large-set cost 637637/345600000 squared suppression 728082289/390625000000
+30 exact zero-label Fourier projections
+2001 product atoms with fixed sums of bin labels
+13455 restricted product atoms and exact variation bounds

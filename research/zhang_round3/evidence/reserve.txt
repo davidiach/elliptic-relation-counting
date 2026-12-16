@@ -1,0 +1,3 @@
+Full tables 976, partial 730, noncoprime 44, values 19710
+Out-of-order expansions 4544
+Centered moments of orders 2, 4, 6 verified
