@@ -1,0 +1,4 @@
+225 schedule checks passed
+synthetic 8-axis illustration with M=144, b=4 and lengths 2^127
+dyadic groups 25827959154211353441 coarse groups 3512479453921
+grid comparisons 16 largest damped discrepancy 2.35376e-59

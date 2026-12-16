@@ -2,6 +2,10 @@
 
 The [fixed-shift paper](fixed_shift_gram/manuscript.pdf) develops the matrix certificate. The notes below study ways of choosing enough equations deterministically. For the scope of the contraction hypothesis and the bit model, start with the [main theorem](../MAIN_RESULT.md) and [complexity audit](../COMPLEXITY_AUDIT.md). The earlier hashed-slot paper has a [separate guide](../derivations/v4-guide.md).
 
+## Independent proof check and alternative methods
+
+[Zhang’s exported search theorem and the one-third target](zhang_rates/README.md) records two kernel replays, restrictions on universal branch recovery and carried digit weights, and proposed refinements of the written algorithm. The general one-third exponent remains open in this investigation.
+
 ## Fixed-shift equations and prescribed fibers
 
 | Question | Derivation and evidence |

@@ -1,0 +1,157 @@
+def ECSolve.Specification.SearchAt (x._@.Mathlib.Data.Real.Basic.2209939569._hygCtx.23.Mathlib.Data.Real.Basic.2209939569._hygCtx._hyg.45 :
+    Real) :
+  Sort 0 :=
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (s : Nat) =>
+      Exists
+        (fun (M : Turing.TM0.Machine (Fin (HAdd.hAdd a (OfNat.ofNat 3))) (Fin (HAdd.hAdd s (OfNat.ofNat 1)))) =>
+        Exists
+          (fun (t : Nat → Nat) =>
+          And
+            (ECSolve.Specification.rate t
+              x._@.Mathlib.Data.Real.Basic.2209939569._hygCtx.23.Mathlib.Data.Real.Basic.2209939569._hygCtx._hyg.45)
+            (forall (D : ECSolve.Primary.CurveInput),
+            Exists
+              (fun (z : Option Nat) =>
+              And (ECSolve.Specification.correct D z)
+                (ECSolve.Specification.halts M (ECSolve.Specification.input D) (ECSolve.Specification.output z)
+                  (t (ECSolve.Primary.CurveInput.q D)))))))))
+
+theorem ECSolve.elliptic_discrete_logarithm :
+  Exists (fun (c : Real) => And (LT.lt (OfNat.ofNat 0) c) (ECSolve.Specification.SearchAt c)) :=
+  _
+
+theorem ECSolve.single_tape :
+  Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (x._@.ECSolve.Verification.1326702652._hygCtx._hyg.17 : LT.lt (OfNat.ofNat 0) c) =>
+      Exists
+        (fun (a : Nat) =>
+        Exists
+          (fun (s : Nat) =>
+          Exists
+            (fun (M :
+                Turing.TM0.Machine (Fin (HAdd.hAdd a (OfNat.ofNat 3))) (Fin (HAdd.hAdd s (OfNat.ofNat 1)))) =>
+            Exists
+              (fun (t : Nat → Nat) =>
+              And
+                (Filter.Tendsto
+                  (fun (q : Nat) =>
+                  HDiv.hDiv (Real.log (Nat.cast (t q)))
+                    (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))
+                  Filter.atTop (nhds c))
+                (And
+                  (forall (ε : Real),
+                  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+                    (fun (q : Nat) =>
+                    LE.le (Nat.cast (t q))
+                      (Real.exp
+                        (HMul.hMul (HAdd.hAdd c ε)
+                          (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))))
+                    Filter.atTop)
+                  (And
+                    (forall (ε : Real),
+                    LT.lt (OfNat.ofNat 0) ε → Filter.Tendsto
+                      (fun (q : Nat) => HDiv.hDiv (Nat.cast (t q)) (HPow.hPow (Nat.cast q) ε)) Filter.atTop
+                      (nhds (OfNat.ofNat 0)))
+                    (forall (D : ECSolve.Primary.CurveInput),
+                    Exists
+                      (fun (z : Option Nat) =>
+                      And
+                        (Iff (Eq z Option.none)
+                          (Not
+                            (Exists
+                              (fun (n : Nat) =>
+                              Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D)))))
+                        (And
+                          (forall (n : Nat),
+                          Iff (Eq z (Option.some n))
+                            (And
+                              (Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D))
+                              (forall (k : Nat),
+                              Eq (HSMul.hSMul k (ECSolve.Primary.CurveInput.P D))
+                                  (ECSolve.Primary.CurveInput.Q D) →
+                              LE.le n k)))
+                          (ECSolve.Specification.halts M (ECSolve.Specification.input D)
+                            (ECSolve.Specification.output z) (t (ECSolve.Primary.CurveInput.q D)))))))))))))) :=
+  _
+
+def ECSolve.Expected.search :
+  Sort 0 :=
+  Exists (fun (c : Real) => And (LT.lt (OfNat.ofNat 0) c) (ECSolve.Specification.SearchAt c))
+
+def ECSolve.Expected.single :
+  Sort 0 :=
+  Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (x._@.Expected.747321661._hygCtx._hyg.18 : LT.lt (OfNat.ofNat 0) c) =>
+      Exists
+        (fun (a : Nat) =>
+        Exists
+          (fun (s : Nat) =>
+          Exists
+            (fun (M :
+                Turing.TM0.Machine (Fin (HAdd.hAdd a (OfNat.ofNat 3))) (Fin (HAdd.hAdd s (OfNat.ofNat 1)))) =>
+            Exists
+              (fun (t : Nat → Nat) =>
+              And
+                (Filter.Tendsto
+                  (fun (q : Nat) =>
+                  HDiv.hDiv (Real.log (Nat.cast (t q)))
+                    (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))
+                  Filter.atTop (nhds c))
+                (And
+                  (forall (ε : Real),
+                  LT.lt (OfNat.ofNat 0) ε → Filter.Eventually
+                    (fun (q : Nat) =>
+                    LE.le (Nat.cast (t q))
+                      (Real.exp
+                        (HMul.hMul (HAdd.hAdd c ε)
+                          (Real.sqrt (HMul.hMul (Real.log (Nat.cast q)) (Real.log (Real.log (Nat.cast q))))))))
+                    Filter.atTop)
+                  (And
+                    (forall (ε : Real),
+                    LT.lt (OfNat.ofNat 0) ε → Filter.Tendsto
+                      (fun (q : Nat) => HDiv.hDiv (Nat.cast (t q)) (HPow.hPow (Nat.cast q) ε)) Filter.atTop
+                      (nhds (OfNat.ofNat 0)))
+                    (forall (D : ECSolve.Primary.CurveInput),
+                    Exists
+                      (fun (z : Option Nat) =>
+                      And
+                        (Iff (Eq z Option.none)
+                          (Not
+                            (Exists
+                              (fun (n : Nat) =>
+                              Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D)))))
+                        (And
+                          (forall (n : Nat),
+                          Iff (Eq z (Option.some n))
+                            (And
+                              (Eq (HSMul.hSMul n (ECSolve.Primary.CurveInput.P D))
+                                (ECSolve.Primary.CurveInput.Q D))
+                              (forall (i : Nat),
+                              Eq (HSMul.hSMul i (ECSolve.Primary.CurveInput.P D))
+                                  (ECSolve.Primary.CurveInput.Q D) →
+                              LE.le n i)))
+                          (ECSolve.Specification.halts M (ECSolve.Specification.input D)
+                            (ECSolve.Specification.output z) (t (ECSolve.Primary.CurveInput.q D))))))))))))))
+
+theorem ECSolve.Links.search : ECSolve.Expected.search := _
+
+theorem ECSolve.Links.single : ECSolve.Expected.single := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 81097 declarations with no errors

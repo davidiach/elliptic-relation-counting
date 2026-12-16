@@ -1,0 +1,3 @@
+408 prime-power binomial and reciprocal tests passed
+2400 dense-versus-streamed tests passed, including 1784 with at least one indivisible node value
+Geometric weight recurrences checked at all coefficients of each test grid

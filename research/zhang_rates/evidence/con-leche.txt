@@ -1,0 +1,37 @@
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 78413 fold records — 78405 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=2.3s (parse 2.3s)
+con-leche: install 0/78413 basis block ConLeche.BasisKind.eqK t=2.3s
+con-leche: install 5000/78413 def Nat.Linear.Poly.norm t=4.4s
+con-leche: install 10000/78413 theorem induced_mono t=4.8s
+con-leche: install 15000/78413 def Nat.factorial_mul_pow_le_factorial._f t=5.2s
+con-leche: install 20000/78413 theorem Nat.add_one t=5.6s
+con-leche: install 25000/78413 theorem Sum.instIsTransLex t=6.0s
+con-leche: install 30000/78413 def ECSolve.Jet.Cell.out t=6.5s
+con-leche: install 35000/78413 theorem MulOpposite.instAddGroup._proof_6 t=6.8s
+con-leche: install 40000/78413 theorem IsPrimitiveRoot.pow_inj t=7.2s
+con-leche: install 45000/78413 theorem Finset.pairwise_sort t=7.8s
+con-leche: install 50000/78413 def Order.pred t=8.2s
+con-leche: install 55000/78413 theorem _private.Mathlib.Topology.Neighborhoods.0.isOpen_singleton_iff_nhds_eq_pure._simp_1_1 t=8.7s
+con-leche: install 60000/78413 theorem ENNReal.toReal_prod t=9.1s
+con-leche: install 65000/78413 theorem add_tsub_assoc_of_le t=9.7s
+con-leche: install 70000/78413 theorem DLog.GramShortest.mem_ball t=10.2s
+con-leche: install 75000/78413 theorem ECSolve.TraceRead.Sample.neg_ne t=10.9s
+con-leche: install done: 78413/78413 declarations installed, 77153 checks pending t=11.2s (install 8.9s)
+con-leche: check 5000/77153 theorem Lean.Grind.CommRing.Poly.mulMon.go.induct_unfolding t=12.8s
+con-leche: check 10000/77153 theorem NNReal.coe_le_coe t=13.2s
+con-leche: check 15000/77153 theorem _private.Mathlib.Data.Finsupp.Single.0.Finsupp.erase_ne._proof_1_1 t=13.8s
+con-leche: check 20000/77153 theorem AddCommMonoid.toNatModule._proof_2 t=14.5s
+con-leche: check 25000/77153 theorem Ordinal.type_lt_ulift t=15.5s
+con-leche: check 30000/77153 theorem _private.Init.GrindInstances.Ring.Fin.0.Lean.Grind.Fin.neg_neg t=16.6s
+con-leche: check 35000/77153 theorem FiniteMultiplicity.mul_right t=18.6s
+con-leche: check 40000/77153 theorem Int.Linear.var_eq t=22.2s
+con-leche: check 45000/77153 definition ContinuousMultilinearMap.curryFinFinset t=23.5s
+con-leche: check 50000/77153 theorem Metric.uniformContinuous_infNndist_pt t=24.5s
+con-leche: check 55000/77153 theorem MeasureTheory.setToFun_smul_left t=25.6s
+con-leche: check 60000/77153 theorem _private.Mathlib.MeasureTheory.Measure.Prod.0.MeasureTheory.Measure.prod.instIsOpenPosMeasure._simp_1 t=26.9s
+con-leche: check 65000/77153 theorem AffineSubspace.smul_vsub_vadd_mem t=28.4s
+con-leche: check 70000/77153 definition cfcₙ_comp._auto_7 t=30.6s
+con-leche: check 75000/77153 theorem ECSolve.TraceCRT.BinaryPT.P.imul t=33.5s
+con-leche: check done: 77153/77153 t=34.6s (check 23.3s)
+con-leche: done: parse 2.3s, install 8.9s, check 23.3s, 5 workers t=34.6s
+con-leche: accepted 78383 declarations (--verified)
