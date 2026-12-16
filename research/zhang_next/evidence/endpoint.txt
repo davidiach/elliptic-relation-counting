@@ -1,0 +1,4 @@
+Distinct products checked across bins and draw counts 111176
+Triangular sums checked for 2000 rational mesh parameters
+Integer fraction 1/4 constant 9 squared slack 190849329/100000000
+Integer fraction 2/5 constant 8 squared slack 175453407/39062500

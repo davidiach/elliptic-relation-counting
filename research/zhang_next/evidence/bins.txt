@@ -1,0 +1,3 @@
+20 conditional transform checks
+200 retained product atoms. Deleted mass 73/189
+integer and square center overlap inequalities passed
