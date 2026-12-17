@@ -2,6 +2,12 @@
 
 How much information about a discrete logarithm survives when many elliptic-curve relations are compressed into a single matrix? This repository contains two research reports on that question, their mathematical derivations, and Python programs that check the results on finite examples.
 
+## December 16 research update
+
+[Review the new bounds and checks](research/zhang_round3/README.md) · [Audit of Zhang’s released Lean proof](research/zhang_rates/README.md)
+
+A separate line of work examines Zhang’s deterministic algorithm. The new research drafts lower the proposed polynomial-space time coefficient from $13.84325$ to $13.63460$ and give a one-third time coefficient of $1.93$ for a restricted family. The general time bound remains $L_q[1/2,\sqrt{12}]$. The release audit covers Zhang’s existential search theorem. The new complexity bounds rely on written arguments with partial Lean checks.
+
 ## Research results
 
 **[One-page research brief](research/brief/elliptic-curve-research-brief.pdf)** · 3 December 2026 · A nontechnical overview of the two conditional results, their comparison baselines, and what remains unproved. [Build source](research/brief/)

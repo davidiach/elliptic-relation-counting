@@ -1,0 +1,3 @@
+'Recovery.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]

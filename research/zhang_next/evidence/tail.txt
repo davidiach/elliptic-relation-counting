@@ -1,0 +1,5 @@
+225 tail and count checks passed
+synthetic 8-axis illustration with M=144, b=4 and lengths 2^127
+groups before and after extending j 3512479453921 806460091894081
+short-box layers 8 rank savings 128
+unpruned Gaussian call ratio at least 3828522281218285124091366900431

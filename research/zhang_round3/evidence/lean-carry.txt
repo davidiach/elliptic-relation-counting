@@ -1,0 +1,3 @@
+'DirectCarry.norm_identity' depends on axioms: [propext, Quot.sound]
+'DirectCarry.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectCarry.small_output' depends on axioms: [propext, Classical.choice, Quot.sound]

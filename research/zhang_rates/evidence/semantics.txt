@@ -1,0 +1,10 @@
+PASS  Pinned linked export and statement digests, exact prefix of 169758701 bytes.
+PASS  Constructors for field, modulus and smooth curve input. Field size p^m.
+PASS  Input field, coefficients and both points. Output branches and tape symbols.
+PASS  Nonmembership iff none. Least solution via the elliptic-point additive group.
+PASS  A fixed finite machine iterates TM0.step from state zero and halts on a clean tape.
+PASS  Clock depends on q alone. Machine and clock precede universal input quantification.
+PASS  Direct binding and theorem type for ECSolve.elliptic_discrete_logarithm
+PASS  Direct binding and theorem type for ECSolve.single_tape
+Scope: selected exported expressions, with universes and many implicit arguments omitted.
+This check covers neither kernel typing nor a source-to-export rebuild.

@@ -2,6 +2,16 @@
 
 The [fixed-shift paper](fixed_shift_gram/manuscript.pdf) develops the matrix certificate. The notes below study ways of choosing enough equations deterministically. For the scope of the contraction hypothesis and the bit model, start with the [main theorem](../MAIN_RESULT.md) and [complexity audit](../COMPLEXITY_AUDIT.md). The earlier hashed-slot paper has a [separate guide](../derivations/v4-guide.md).
 
+## Independent proof check and alternative methods
+
+Start with [the comparison and review guide](zhang_round3/README.md). These research drafts use the deterministic elliptic-net approach. The unrestricted one-third exponent remains open here.
+
+| Stage | Contents |
+|---|---|
+| [Proof audit](zhang_rates/README.md) | Two kernel checks of Zhang’s released search theorem, source inventory, statement inspection and initial tests of alternative methods. |
+| [Joint Laurent index](zhang_next/README.md) | Polynomial-space reduction to $3\sqrt{21}$ and a one-third test with coefficient $6.5$. These are intermediate results used by the next stage. |
+| [Block packing and coverage](zhang_round3/README.md) | Proposed polynomial-space coefficient $13.6346044332\ldots$, restricted-family coefficient $1.93$, coverage estimates and obstructions to the unrestricted improvement. |
+
 ## Fixed-shift equations and prescribed fibers
 
 | Question | Derivation and evidence |

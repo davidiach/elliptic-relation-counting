@@ -1,0 +1,3 @@
+15 toy cones, 1637 signed terms, 619 negative w
+K, J and analytic powers 8 9/2 63/2
+56 < 63 and 3 sqrt(21) < sqrt(24) + sqrt(80)

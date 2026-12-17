@@ -1,0 +1,2 @@
+'Branch.atMostSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branch.someOrbitSurvives' depends on axioms: [propext, Classical.choice, Quot.sound]

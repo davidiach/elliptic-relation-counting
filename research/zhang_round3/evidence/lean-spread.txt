@@ -1,0 +1,6 @@
+'Spread.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.groupedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.crossingBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.saddleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.slotLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]

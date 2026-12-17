@@ -1,0 +1,5 @@
+Radix 5, three carried pairs, shells 0 through 360
+Lexicographic rows scanned 452
+Rank including the all-ones column 362 modulo 1000003
+Determinant of the first independent rows, in scan order, modulo 1000003 = 447206
+No rational weights on this prefix. First possible last index >= 361

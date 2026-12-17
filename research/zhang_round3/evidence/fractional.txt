@@ -1,0 +1,6 @@
+Signed pairs reconstructed exactly 742414
+General blocks from two different unrestricted lifts 5500
+Signed coordinates with angle and energy checks 38500
+Numerical minimizer 1.4880508680807628489812947
+Leading coefficient 13.6346044332255930664601807
+Two-angle coefficient 13.6346876698225883402023248

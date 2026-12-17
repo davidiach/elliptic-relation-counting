@@ -1,0 +1,6 @@
+F13, s=5, span rank 32
+F17, s=6, span rank 64
+F19, s=7, span rank 128
+F5, 2500 smooth models, 366 exceptional triples, max 3
+F7, 14406 smooth models, 2215 exceptional triples, max 5
+F23, seven distinct exceptional columns verified

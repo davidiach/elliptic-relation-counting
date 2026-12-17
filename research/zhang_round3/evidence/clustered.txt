@@ -1,0 +1,7 @@
+period 5 primes [31, 41, 61]
+period 7 primes [29, 43, 71]
+period 8 primes [41, 73, 89]
+period 10 primes [31, 41, 61]
+zero nodes 78 reconstructed coefficients 18
+unique digit minima 413
+All checks passed

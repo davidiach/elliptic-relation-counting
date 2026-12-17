@@ -1,0 +1,4 @@
+'Slice.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.supportStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.commute' depends on axioms: [propext, Quot.sound]
+'Slice.injectZero' depends on axioms: [propext, Classical.choice, Quot.sound]
